@@ -245,6 +245,7 @@ textarea{min-height:80px;resize:vertical}
     <div class="card" style="padding:12px">
       <div class="row">
         <button type="button" class="btn btn-sec btn-sm" onclick="abrirNovaNotificacaoAvulsa()">📝 Nova Notificação sem Protocolo</button>
+        <button type="button" class="btn btn-sec btn-sm" onclick="window.open('https://semmatucurui.github.io/verifica/','_blank')">📷 Conferir QR Barreira</button>
         <button type="button" class="btn btn-sec btn-sm" onclick="sincronizarTudo()">🔄 Atualizar Listas</button>
       </div>
     </div>
@@ -297,15 +298,19 @@ textarea{min-height:80px;resize:vertical}
           <label class="lbl">Nome do Notificado / Empresa *</label>
           <input id="nf-nome" type="text" placeholder="Quem foi notificado">
           <div class="row">
-            <div><label class="lbl">CPF / CNPJ</label><input id="nf-cpf" type="text"></div>
-            <div><label class="lbl">Telefone</label><input id="nf-tel" type="text"></div>
-          </div>
-          <label class="lbl">Endereço</label>
-          <input id="nf-end" type="text">
-          <div class="row">
-            <div><label class="lbl">Bairro</label><input id="nf-bairro" type="text"></div>
+            <div><label class="lbl">Data da Ciência</label><input id="nf-data" type="date" style="width:100%;padding:12px 13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:15px;background:#fff;color:#0f172a"></div>
             <div><label class="lbl">Prazo (dias)</label><input id="nf-prazo" type="number" value="15"></div>
           </div>
+          <div class="row">
+            <div><label class="lbl">CPF / CNPJ</label><input id="nf-cpf" type="text"></div>
+            <div><label class="lbl">RG / IE</label><input id="nf-rg" type="text"></div>
+          </div>
+          <label class="lbl">Telefone</label>
+          <input id="nf-tel" type="text">
+          <label class="lbl">Endereço</label>
+          <input id="nf-end" type="text">
+          <label class="lbl">Bairro</label>
+          <input id="nf-bairro" type="text">
           <label class="lbl">Localização GPS</label>
           <div class="row">
             <input id="nf-gps" type="text" placeholder="Toque em Pegar GPS" style="flex:2">
@@ -313,8 +318,11 @@ textarea{min-height:80px;resize:vertical}
           </div>
           <label class="lbl">Enquadramento Legal</label>
           <input id="nf-enq" type="text" placeholder="Ex: Lei Municipal nº 13.532/2024">
-          <label class="lbl">Resumo da Ocorrência</label>
-          <textarea id="nf-resumo" placeholder="O que foi constatado no local..."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <label class="lbl" style="margin:0">Resumo da Ocorrência</label>
+            <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('nf-resumo', this)">🎤 Falar Relato</button>
+          </div>
+          <textarea id="nf-resumo" style="margin-top:5px" placeholder="O que foi constatado no local..."></textarea>
         </div>
 
         <!-- PASSO 3: FOTOS DO TIMESTAMP JÁ JUNTAS -->
@@ -335,6 +343,50 @@ textarea{min-height:80px;resize:vertical}
         </div>
 
         <button id="btn-salvar-nf" type="button" class="btn btn-pri btn-full" style="margin-top:14px;padding:15px" onclick="salvarNotificacaoEEnviarFotos()">✅ Salvar Dossiê e Enviar Fotos</button>
+      </div>
+    </div>
+    <!-- FORMULÁRIO RÁPIDO: VISTORIA PODA EM REDE ELÉTRICA (EQUATORIAL) -->
+    <div id="den-poda-box" class="hidden">
+      <div class="card">
+        <button type="button" class="btn btn-sec btn-sm" onclick="voltarDenuncias()">← Voltar às Denúncias</button>
+        <h2 id="poda-titulo" style="margin-top:10px">🌳 Vistoria Poda em Rede Elétrica</h2>
+        <p id="poda-sub" class="sub"></p>
+        <input id="poda-proto" type="hidden">
+
+        <div class="step-box">
+          <span class="step-tag">PASSO 1 — RISCO E CONTA CONTRATO</span>
+          <label class="lbl">Grau de Risco na Rede Elétrica</label>
+          <select id="poda-risco">
+            <option value="EMERGÊNCIA (48H)">🔴 EMERGÊNCIA (48 horas — risco iminente)</option>
+            <option value="ALTO (15 DIAS)" selected>🟠 ALTO (15 dias — galhos tocando fiação)</option>
+            <option value="PREVENTIVA (30 DIAS)">🟡 PREVENTIVA (30 dias — aproximação)</option>
+          </select>
+          <label class="lbl">Conta Contrato Equatorial (se tiver)</label>
+          <input id="poda-conta" type="text" placeholder="Ex: 9000123456">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <label class="lbl" style="margin:0">Constatação da Vistoria</label>
+            <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('poda-obs', this)">🎤 Falar</button>
+          </div>
+          <textarea id="poda-obs" style="margin-top:5px" placeholder="Ex: Árvore de médio porte com galhos encostando na rede secundária..."></textarea>
+        </div>
+
+        <div class="step-box">
+          <span class="step-tag">PASSO 2 — FOTOS DA ÁRVORE E REDE (ATÉ 6 FOTOS)</span>
+          <p class="sub" style="margin:0 0 8px">Essas fotos vão direto para o Drive e o <strong>05 DAF</strong> puxa automaticamente no Ofício da Equatorial.</p>
+          <div class="row">
+            <label class="btn btn-pri btn-sm" style="margin:0;cursor:pointer">
+              🖼️ Fotos do Timestamp
+              <input type="file" accept="image/*" multiple class="hidden" onchange="addFotos(this.files, 'poda', false)">
+            </label>
+            <label class="btn btn-sec btn-sm" style="margin:0;cursor:pointer">
+              📸 Tirar Foto Agora
+              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="addFotos(this.files, 'poda', true)">
+            </label>
+          </div>
+          <div id="poda-thumbs" class="thumbs"></div>
+        </div>
+
+        <button id="btn-salvar-poda" type="button" class="btn btn-pri btn-full" style="margin-top:14px;padding:15px" onclick="salvarVistoriaPodaCampo()">🌳 Enviar Vistoria para o DAF (Equatorial)</button>
       </div>
     </div>
   </section>
@@ -358,6 +410,7 @@ textarea{min-height:80px;resize:vertical}
         <button type="button" class="btn btn-sec btn-sm" onclick="fecharDossie()">← Voltar aos Dossiês</button>
         <h2 id="det-titulo" style="margin-top:10px">Dossiê</h2>
         <p id="det-sub" class="sub"></p>
+        <button type="button" class="btn btn-sec btn-sm" style="margin-bottom:8px" onclick="abrirRotaDossieAtual()">🗺️ Como Chegar (Google Maps)</button>
 
         <div class="step-box">
           <span class="step-tag">PASSO 1 — ESCOLHA AS FOTOS</span>
@@ -396,8 +449,11 @@ textarea{min-height:80px;resize:vertical}
           <option value="AUTUADO">AUTUADO</option>
           <option value="REGULARIZADO">REGULARIZADO</option>
         </select>
-        <label class="lbl">O que foi constatado?</label>
-        <textarea id="dfa-status-obs" placeholder="Escreva um resumo curto..."></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <label class="lbl" style="margin:0">O que foi constatado?</label>
+          <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('dfa-status-obs', this)">🎤 Falar</button>
+        </div>
+        <textarea id="dfa-status-obs" style="margin-top:5px" placeholder="Escreva ou fale um resumo curto..."></textarea>
         <button id="btn-status-dfa" type="button" class="btn btn-sec btn-full" style="margin-top:10px" onclick="salvarStatusDfa()">💾 Salvar Situação</button>
       </div>
     </div>
@@ -510,6 +566,7 @@ let TIPO_GUIA_SEL = 'CARGA';
 let FOTOS_DFA = [];
 let FOTOS_NOVO = [];
 let FOTOS_GUIA = [];
+let FOTOS_PODA = [];
 let SHARED_QUEUE = [];
 
 function getPortalUrl() { return (localStorage.getItem(LS_URL) || PORTAL_URL_PADRAO).trim(); }
@@ -753,7 +810,7 @@ function irPara(tela) {
   });
   const navAlvo = tela === 'dossies' ? 'inicio' : tela;
   document.querySelectorAll('#bnav button').forEach(b => b.classList.toggle('active', b.getAttribute('data-nav') === navAlvo));
-  if (tela === 'denuncias') { document.getElementById('den-lista-box').classList.remove('hidden'); document.getElementById('den-form-box').classList.add('hidden'); }
+  if (tela === 'denuncias') { document.getElementById('den-lista-box').classList.remove('hidden'); document.getElementById('den-form-box').classList.add('hidden'); document.getElementById('den-poda-box').classList.add('hidden'); }
   if (tela === 'dossies') { document.getElementById('dos-lista-box').classList.remove('hidden'); document.getElementById('dos-det-box').classList.add('hidden'); }
   if (tela === 'guias') { document.getElementById('guias-lista-box').classList.remove('hidden'); document.getElementById('guias-det-box').classList.add('hidden'); }
   if (tela === 'pendentes') atualizarBadgeOffline();
@@ -788,7 +845,7 @@ async function sincronizarTudo() {
 async function verificarFotosCompartilhadas() {
   if (!location.search.includes('shared=1') || !('caches' in window)) return;
   try {
-    const cache = await caches.open('semma-campo-shared-v2');
+    const cache = await caches.open('semma-campo-shared-v3');
     const metaResp = await cache.match('./__shared_meta.json');
     if (!metaResp) return;
     const meta = await metaResp.json();
@@ -800,7 +857,7 @@ async function verificarFotosCompartilhadas() {
       const file = new File([blob], m.name, { type: m.type || 'image/jpeg' });
       SHARED_QUEUE.push(await processarImagem(file, false, ''));
     }
-    await caches.delete('semma-campo-shared-v2');
+    await caches.delete('semma-campo-shared-v3');
     history.replaceState({}, '', './index.html');
     if (SHARED_QUEUE.length) {
       document.getElementById('shared-count').textContent = String(SHARED_QUEUE.length);
@@ -816,11 +873,13 @@ function renderDenuncias() {
   const list = FILA.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q)).slice(0, 60);
   const el = document.getElementById('den-list');
   if (!list.length) { el.innerHTML = '<div class="card"><p class="sub" style="margin:0">Nenhuma denúncia pendente na fila do Protocolo.</p></div>'; return; }
-  el.innerHTML = list.map((x, idx) => {
+  el.innerHTML = list.map(x => {
     const temDos = Boolean(x.dossieVinculado);
-    const btnTxt = temDos ? ('📂 Abrir Dossiê ' + esc(x.dossieVinculado) + ' e Enviar Fotos') : '📝 Abrir Notificação Linkada';
+    const isPoda = /PODA|REDE EL|EQUATORIAL|ÁRVORE|ARVORE/i.test((x.assunto || '') + ' ' + (x.descricao || ''));
+    const btnTxt = temDos ? ('📂 Dossiê ' + esc(x.dossieVinculado)) : '📝 Abrir Notificação';
     const cls = temDos ? 'b-ok' : (x.prioridade === 'ALTA' || x.prioridade === 'URGENTE' ? 'b-err' : 'b-warn');
-    return `<div class="item-card" onclick="clicarDenuncia('${esc(x.numero)}')">
+    const endFull = [x.endereco, x.bairro, 'Tucuruí - PA'].filter(Boolean).join(', ');
+    return `<div class="item-card" style="cursor:default">
       <div class="item-head">
         <div class="item-title">Protocolo ${esc(x.numero)}</div>
         <span class="badge ${cls}">${temDos ? 'Dossiê ' + esc(x.dossieVinculado) : esc(x.prioridade || 'NOVA')}</span>
@@ -829,7 +888,11 @@ function renderDenuncias() {
         <strong>${esc(x.assunto || x.tipo || 'Denúncia')}</strong><br>
         ${esc(x.reclamado || x.solicitante || '')}${x.endereco ? ' • ' + esc(x.endereco) : ''}${x.bairro ? ' – ' + esc(x.bairro) : ''}
       </div>
-      <div style="margin-top:8px"><span class="btn ${temDos ? 'btn-pri' : 'btn-sec'} btn-sm" style="pointer-events:none">${btnTxt}</span></div>
+      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn ${temDos ? 'btn-pri' : 'btn-sec'} btn-sm" onclick="clicarDenuncia('${esc(x.numero)}')">${btnTxt}</button>
+        ${isPoda ? `<button type="button" class="btn btn-pri btn-sm" onclick="abrirPodaEquatorial('${esc(x.numero)}')">🌳 Vistoria Equatorial</button>` : ''}
+        ${x.endereco ? `<button type="button" class="btn btn-sec btn-sm" onclick="abrirMaps('${esc(endFull)}')">🗺️ Rota</button>` : ''}
+      </div>
     </div>`;
   }).join('');
 }
@@ -856,6 +919,8 @@ function clicarDenuncia(numProto) {
   document.getElementById('nf-tel').value = item.contato || '';
   document.getElementById('nf-end').value = item.endereco || '';
   document.getElementById('nf-bairro').value = item.bairro || '';
+  document.getElementById('nf-data').value = hojeIsoStr();
+  document.getElementById('nf-rg').value = '';
   document.getElementById('nf-prazo').value = 15;
   document.getElementById('nf-gps').value = '';
   document.getElementById('nf-enq').value = 'Lei Municipal nº 13.532/2024';
@@ -875,6 +940,8 @@ function abrirNovaNotificacaoAvulsa() {
   document.getElementById('nf-titulo').textContent = '📝 Nova Notificação de Campo';
   document.getElementById('nf-proto-badge').classList.add('hidden');
   ['nf-proto','nf-num','nf-nome','nf-cpf','nf-tel','nf-end','nf-bairro','nf-gps','nf-resumo'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('nf-data').value = hojeIsoStr();
+  document.getElementById('nf-rg').value = '';
   document.getElementById('nf-prazo').value = 15;
   document.getElementById('nf-enq').value = 'Lei Municipal nº 13.532/2024';
   document.getElementById('ocr-msg').textContent = '';
@@ -885,14 +952,43 @@ function abrirNovaNotificacaoAvulsa() {
 
 function voltarDenuncias() {
   document.getElementById('den-form-box').classList.add('hidden');
+  document.getElementById('den-poda-box').classList.add('hidden');
   document.getElementById('den-lista-box').classList.remove('hidden');
+}
+
+const MAPA_INFRACOES_V4 = {
+  1: 'Queimada / uso irregular de fogo',
+  2: 'Poluição / degradação ambiental',
+  3: 'Descarte irregular de lixo / entulho',
+  4: 'Obstrução de calçada / sem alvará',
+  5: 'Obra ou atividade sem Licença Ambiental',
+  6: 'Transporte irregular de areia / entulho',
+  7: 'Poluição sonora',
+  8: 'Desperdício de água / poluição do solo',
+  9: 'Lançamento de esgoto / efluentes',
+  10: 'Fauna / maus-tratos a animais',
+  11: 'Corte / poda / supressão vegetal irregular',
+  12: 'Embaraço à fiscalização / descumprimento'
+};
+const MAPA_DETERMINACOES_V4 = {
+  1: 'Cessar imediatamente a atividade irregular',
+  2: 'Realizar limpeza / remoção / recuperação da área',
+  3: 'Comparecer à sede da SEMMA',
+  4: 'Apresentar Licenças / Alvará / documentos',
+  5: 'Protocolar Licenciamento / Autorização Ambiental',
+  6: 'Adequar ruído / esgoto / filtro / proteção'
+};
+
+function hojeIsoStr() {
+  const h = new Date();
+  return h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
 }
 
 async function lerPapelPelaCamera(file) {
   if (!file) return;
   if (!navigator.onLine) { toast('Precisa de internet para ler o papel automaticamente.'); return; }
   const msg = document.getElementById('ocr-msg');
-  msg.textContent = '⏳ Lendo a notificação de papel... aguarde alguns segundos.';
+  msg.textContent = '⏳ Lendo a Notificação v4 (2027)... aguarde alguns segundos.';
   try {
     const proc = await processarImagem(file, false, '');
     const b64 = proc.dataUrl.split('base64,')[1];
@@ -900,17 +996,51 @@ async function lerPapelPelaCamera(file) {
     if (!res || !res.ok || !res.dados) { msg.textContent = '❌ Não consegui ler a folha. Tente uma foto mais nítida.'; return; }
     const d = res.dados;
     if (d.numNotificacao || d.numeroNotificacao) document.getElementById('nf-num').value = d.numNotificacao || d.numeroNotificacao;
+    if (d.dataCiencia && /^\d{4}-\d{2}-\d{2}$/.test(d.dataCiencia)) document.getElementById('nf-data').value = d.dataCiencia;
     if (d.nomeRazao || d.nome) document.getElementById('nf-nome').value = d.nomeRazao || d.nome;
     if (d.cpfCnpj || d.cpf) document.getElementById('nf-cpf').value = d.cpfCnpj || d.cpf;
+    if (d.rgIe) document.getElementById('nf-rg').value = d.rgIe;
     if (d.telefone) document.getElementById('nf-tel').value = d.telefone;
     if (d.endereco) document.getElementById('nf-end').value = d.endereco;
     if (d.bairro) document.getElementById('nf-bairro').value = d.bairro;
-    if (d.prazoDias) document.getElementById('nf-prazo').value = d.prazoDias;
+    if (d.prazoDias !== '' && d.prazoDias != null) document.getElementById('nf-prazo').value = d.prazoDias;
     if (d.gps || proc.gps) document.getElementById('nf-gps').value = d.gps || proc.gps;
-    if (d.enquadramento) document.getElementById('nf-enq').value = d.enquadramento;
-    if (d.resumoFato || d.resumo) document.getElementById('nf-resumo').value = d.resumoFato || d.resumo;
-    msg.textContent = '✅ Folha lida! Confira os campos abaixo e toque em Salvar.';
-    toast('Dados preenchidos!');
+
+    // Enquadramento + outra lei/artigo
+    let enq = d.enquadramento || '';
+    if (d.outraInfracaoLei || d.outraInfracaoArt) {
+      const extraLei = [d.outraInfracaoLei, d.outraInfracaoArt ? ('Art. ' + d.outraInfracaoArt) : ''].filter(Boolean).join(', ');
+      enq = enq ? (enq + ' • ' + extraLei) : extraLei;
+    }
+    if (enq) document.getElementById('nf-enq').value = enq;
+
+    // Monta resumo completo incluindo X marcados nas Seções 2 e 3 + exigência + gravidade + ciência
+    const partes = [];
+    if (d.resumoFato || d.resumo) partes.push(d.resumoFato || d.resumo);
+    if (Array.isArray(d.infracoesMarcadas) && d.infracoesMarcadas.length) {
+      const infTxt = d.infracoesMarcadas.map(n => MAPA_INFRACOES_V4[Number(n)]).filter(Boolean).join('; ');
+      if (infTxt) partes.push('Infrações marcadas: ' + infTxt + '.');
+    }
+    if (Array.isArray(d.determinacoesMarcadas) && d.determinacoesMarcadas.length) {
+      const detTxt = d.determinacoesMarcadas.map(n => MAPA_DETERMINACOES_V4[Number(n)]).filter(Boolean).join('; ');
+      if (detTxt) partes.push('Determinações: ' + detTxt + '.');
+    }
+    if (d.exigenciaEspecifica) partes.push('Exigência específica: ' + d.exigenciaEspecifica);
+    if (d.gravidadeEstimada) partes.push('Gravidade estimada: ' + d.gravidadeEstimada);
+    if (d.cienciaStatus) partes.push('Ciência: ' + d.cienciaStatus + (d.obsTestemunha ? (' (' + d.obsTestemunha + ')') : ''));
+    if (partes.length) document.getElementById('nf-resumo').value = partes.join('\n');
+
+    // Já anexa a própria foto da 1ª via automaticamente na fila de fotos do dossiê!
+    FOTOS_NOVO.unshift({
+      name: '1a_Via_Notificacao_Papel.jpg',
+      dataUrl: proc.dataUrl,
+      gps: proc.gps || '',
+      legendaPropria: '1ª Via da Notificação Ambiental (Papel) — ' + agoraCarimbo()
+    });
+    renderThumbs('novo');
+
+    msg.textContent = '✅ Notificação v4 lida por completo e a foto da 1ª via já foi anexada abaixo!';
+    toast('Notificação lida e 1ª via anexada!');
   } catch (e) {
     msg.textContent = '❌ Erro ao ler folha: ' + e.message;
   }
@@ -930,8 +1060,7 @@ async function salvarNotificacaoEEnviarFotos() {
 
   const btn = document.getElementById('btn-salvar-nf');
   btn.disabled = true; btn.textContent = 'Salvando dossiê...';
-  const hoje = new Date();
-  const iso = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
+  const iso = document.getElementById('nf-data').value || hojeIsoStr();
   const fiscal = (SESS.user && SESS.user.nome) || 'Fiscal SEMMA';
 
   try {
@@ -940,6 +1069,7 @@ async function salvarNotificacaoEEnviarFotos() {
       numNotificacao: document.getElementById('nf-num').value.trim(),
       nomeRazao: nome,
       cpfCnpj: document.getElementById('nf-cpf').value.trim(),
+      rgIe: document.getElementById('nf-rg').value.trim(),
       telefone: document.getElementById('nf-tel').value.trim(),
       endereco: document.getElementById('nf-end').value.trim(),
       bairro: document.getElementById('nf-bairro').value.trim(),
@@ -959,7 +1089,7 @@ async function salvarNotificacaoEEnviarFotos() {
       const leg = 'Registro fotográfico de fiscalização — ' + agoraCarimbo();
       for (const f of FOTOS_NOVO) {
         try {
-          await rpcDfa('uploadFotoDossie', [idDos, idPasta, f.name, f.dataUrl, leg, fiscal]);
+          await rpcDfa('uploadFotoDossie', [idDos, idPasta, f.name, f.dataUrl, f.legendaPropria || leg, fiscal]);
           fotosOk++;
         } catch (e) {
           await salvarNaFilaOffline({ modulo: 'DFA_FOTO', rotulo: 'DFA ' + idDos + ' — ' + f.name, criadoEm: agoraCarimbo(), thumb: f.dataUrl, fn: 'uploadFotoDossie', args: [idDos, idPasta, f.name, f.dataUrl, leg, fiscal] });
@@ -1029,6 +1159,8 @@ async function addFotos(fileList, destino, isCam) {
     else if (destino === 'novo') {
       FOTOS_NOVO.push(proc);
       if (proc.gps && !document.getElementById('nf-gps').value) document.getElementById('nf-gps').value = proc.gps;
+    } else if (destino === 'poda') {
+      if (FOTOS_PODA.length < 6) FOTOS_PODA.push(proc);
     } else FOTOS_GUIA.push(proc);
   }
   renderThumbs(destino);
@@ -1036,8 +1168,8 @@ async function addFotos(fileList, destino, isCam) {
 }
 
 function renderThumbs(destino) {
-  const arr = destino === 'dfa' ? FOTOS_DFA : (destino === 'novo' ? FOTOS_NOVO : FOTOS_GUIA);
-  const elId = destino === 'dfa' ? 'dfa-thumbs' : (destino === 'novo' ? 'novo-thumbs' : 'guia-thumbs');
+  const arr = destino === 'dfa' ? FOTOS_DFA : (destino === 'novo' ? FOTOS_NOVO : (destino === 'poda' ? FOTOS_PODA : FOTOS_GUIA));
+  const elId = destino === 'dfa' ? 'dfa-thumbs' : (destino === 'novo' ? 'novo-thumbs' : (destino === 'poda' ? 'poda-thumbs' : 'guia-thumbs'));
   document.getElementById(elId).innerHTML = arr.map((f, i) => `<div class="thumb"><img src="${f.dataUrl}" alt=""><button type="button" onclick="rmThumb('${destino}',${i})">✕</button></div>`).join('');
   if (destino === 'dfa' || destino === 'novo') {
     const pill = document.getElementById(destino === 'dfa' ? 'dfa-gps-pill' : 'novo-gps-pill');
@@ -1049,8 +1181,82 @@ function renderThumbs(destino) {
 function rmThumb(destino, idx) {
   if (destino === 'dfa') FOTOS_DFA.splice(idx, 1);
   else if (destino === 'novo') FOTOS_NOVO.splice(idx, 1);
+  else if (destino === 'poda') FOTOS_PODA.splice(idx, 1);
   else FOTOS_GUIA.splice(idx, 1);
   renderThumbs(destino);
+}
+
+// ======================== ROTA MAPS, VOZ E PODA EQUATORIAL ========================
+function abrirMaps(destinoTexto) {
+  if (!destinoTexto) { toast('Sem endereço ou GPS informado.'); return; }
+  window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(destinoTexto), '_blank');
+}
+function abrirRotaDossieAtual() {
+  if (!DOSSIE_SEL) return;
+  const q = DOSSIE_SEL.gps || [DOSSIE_SEL.endereco, DOSSIE_SEL.bairro, 'Tucuruí - PA'].filter(Boolean).join(', ');
+  abrirMaps(q);
+}
+
+function ditarTexto(inputId, btnEl) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Seu navegador não suporta ditado por voz. Use o microfone do teclado do celular.'); return; }
+  const rec = new SR();
+  rec.lang = 'pt-BR';
+  rec.interimResults = false;
+  const txtOrig = btnEl ? btnEl.textContent : '';
+  if (btnEl) { btnEl.textContent = '🔴 Ouvindo...'; btnEl.disabled = true; }
+  rec.onresult = ev => {
+    const falado = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '';
+    const el = document.getElementById(inputId);
+    if (el && falado) el.value = el.value ? (el.value.trim() + ' ' + falado) : falado;
+  };
+  rec.onerror = () => toast('Não foi possível ouvir. Verifique a permissão do microfone.');
+  rec.onend = () => { if (btnEl) { btnEl.textContent = txtOrig; btnEl.disabled = false; } };
+  rec.start();
+}
+
+function abrirPodaEquatorial(numProto) {
+  const item = FILA.find(x => String(x.numero) === String(numProto));
+  if (!item) return;
+  document.getElementById('den-lista-box').classList.add('hidden');
+  document.getElementById('den-form-box').classList.add('hidden');
+  document.getElementById('den-poda-box').classList.remove('hidden');
+  document.getElementById('poda-proto').value = item.numero;
+  document.getElementById('poda-titulo').textContent = '🌳 Vistoria Poda Equatorial — Prot. ' + item.numero;
+  document.getElementById('poda-sub').textContent = (item.solicitante || '') + (item.endereco ? ' • ' + item.endereco : '') + (item.bairro ? ' – ' + item.bairro : '');
+  document.getElementById('poda-conta').value = '';
+  document.getElementById('poda-obs').value = item.descricao || '';
+  FOTOS_PODA = SHARED_QUEUE.length ? SHARED_QUEUE.slice(0, 6) : [];
+  if (SHARED_QUEUE.length) { SHARED_QUEUE = []; document.getElementById('shared-card').classList.add('hidden'); }
+  renderThumbs('poda');
+  window.scrollTo(0, 0);
+}
+
+async function salvarVistoriaPodaCampo() {
+  if (!navigator.onLine) { toast('Precisa de internet para encaminhar a vistoria de poda ao DAF.'); return; }
+  const proto = document.getElementById('poda-proto').value.trim();
+  const btn = document.getElementById('btn-salvar-poda');
+  btn.disabled = true; btn.textContent = 'Enviando vistoria e fotos...';
+  try {
+    const res = await rpcDfa('registrarVistoriaPodaEquatorialDFA', [{
+      numeroProtocolo: proto,
+      decisao: 'CONFIRMA',
+      risco: document.getElementById('poda-risco').value,
+      contaContrato: document.getElementById('poda-conta').value.trim(),
+      constatacao: document.getElementById('poda-obs').value.trim(),
+      fiscal: (SESS.user && SESS.user.nome) || 'Fiscal DFA',
+      fotos: FOTOS_PODA.map(f => ({ name: f.name, dataUrl: f.dataUrl }))
+    }]);
+    if (!res || !res.ok) { toast((res && res.erro) || 'Não foi possível enviar a vistoria.'); return; }
+    FOTOS_PODA = [];
+    toast('✅ Vistoria enviada ao DAF! As fotos já estão prontas para o Ofício da Equatorial.');
+    await sincronizarTudo();
+    irPara('inicio');
+  } catch (e) {
+    toast('Erro ao enviar vistoria: ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '🌳 Enviar Vistoria para o DAF (Equatorial)';
+  }
 }
 
 async function enviarFotosDfa() {
