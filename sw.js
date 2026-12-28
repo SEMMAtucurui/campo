@@ -1,5 +1,5 @@
-const CACHE_SHELL = 'semma-campo-shell-v1';
-const CACHE_SHARED = 'semma-campo-shared-v1';
+const CACHE_SHELL = 'semma-campo-shell-v2';
+const CACHE_SHARED = 'semma-campo-shared-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -25,14 +25,12 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
-  // Intercepta fotos compartilhadas pelo Timestamp Camera / Galeria no Android
   if (event.request.method === 'POST' && url.pathname.endsWith('/share-target')) {
     event.respondWith((async () => {
       try {
         const formData = await event.request.formData();
         const files = formData.getAll('photos');
         const cache = await caches.open(CACHE_SHARED);
-        // Limpa compartilhamento anterior
         const oldKeys = await cache.keys();
         await Promise.all(oldKeys.map(k => cache.delete(k)));
 
@@ -61,16 +59,15 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Só faz cache-first para arquivos estáticos da própria origem
   if (event.request.method === 'GET' && url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(event.request).then(cached => cached || fetch(event.request).then(resp => {
+      fetch(event.request).then(resp => {
         if (resp && resp.status === 200) {
           const clone = resp.clone();
           caches.open(CACHE_SHELL).then(c => c.put(event.request, clone));
         }
         return resp;
-      }).catch(() => caches.match('./index.html')))
+      }).catch(() => caches.match(event.request).then(c => c || caches.match('./index.html')))
     );
   }
 });

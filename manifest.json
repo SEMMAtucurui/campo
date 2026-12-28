@@ -1,7 +1,7 @@
 {
   "name": "SEMMA Campo — Tucuruí",
   "short_name": "SEMMA Campo",
-  "description": "Aplicativo oficial de campo da Secretaria Municipal de Meio Ambiente de Tucuruí – PA (DFA, Guias de Pescado, OCR e Modo Offline).",
+  "description": "Aplicativo oficial de campo da Secretaria Municipal de Meio Ambiente de Tucuruí – PA.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
