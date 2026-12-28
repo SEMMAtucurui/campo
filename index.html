@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SEMMA Campo">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>SEMMA Campo — Tucuruí</title>
+<style>
+:root{
+  --pri:#065f46;--pri2:#047857;--pri-bg:#ecfdf5;--ink:#0f172a;--muted:#64748b;
+  --bg:#f1f5f9;--card:#ffffff;--line:#e2e8f0;--warn:#b45309;--warn-bg:#fef3c7;
+  --err:#b91c1c;--err-bg:#fee2e2;--ok:#166534;--ok-bg:#dcfce7;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100%}
+.hidden{display:none!important}
+.topbar{
+  position:sticky;top:0;z-index:30;background:var(--pri);color:#fff;
+  padding:calc(12px + var(--safe-t)) 14px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+.topbar-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar-brand img{width:34px;height:34px;border-radius:8px;background:#fff;padding:2px;flex-shrink:0}
+.topbar-title{font-size:15px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-sub{font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.net-pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap}
+.net-pill.off{background:#f59e0b;color:#111}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px calc(86px + var(--safe-b))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+.card h2{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--ink)}
+.card p.sub{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45}
+label.lbl{display:block;font-size:11.5px;font-weight:700;color:#334155;margin:10px 0 4px}
+input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{
+  width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;background:#fff;color:var(--ink);font-family:inherit
+}
+textarea{min-height:76px;resize:vertical}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;
+  padding:11px 14px;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:opacity .15s
+}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:active{background:var(--pri2)}
+.btn-sec{background:#e2e8f0;color:#0f172a}
+.btn-warn{background:#d97706;color:#fff}
+.btn-err{background:var(--err);color:#fff}
+.btn-full{width:100%}
+.btn-sm{padding:8px 11px;font-size:12.5px;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row > *{flex:1;min-width:120px}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-err{background:var(--err-bg);color:var(--err)}
+.b-info{background:#dbeafe;color:#1e40af}
+.item-card{
+  border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:#fff;cursor:pointer
+}
+.item-card:active{background:#f8fafc}
+.item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+.item-title{font-size:14px;font-weight:800;color:var(--ink)}
+.item-meta{font-size:12px;color:var(--muted);line-height:1.4}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.thumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;background:#0f172a}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(15,23,42,.75);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.exif-pill{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--pri-bg);border:1px solid #a7f3d0;color:var(--ok);font-size:12px;font-weight:600}
+.shared-banner{background:#fefce8;border:1.5px solid #facc15;border-radius:12px;padding:12px;margin-bottom:12px;font-size:12.5px;color:#713f12}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);margin-top:10px;font-size:12.5px}
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + var(--safe-b));
+  box-shadow:0 -4px 14px rgba(15,23,42,.06)
+}
+.bnav button{
+  position:relative;border:0;background:none;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:11px;font-weight:700;color:var(--muted);cursor:pointer
+}
+.bnav button.active{color:var(--pri)}
+.bnav button .ico{font-size:20px;line-height:1}
+.bnav .cnt{position:absolute;top:2px;right:18%;background:var(--err);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.toast{
+  position:fixed;left:50%;bottom:calc(82px + var(--safe-b));transform:translateX(-50%);z-index:90;
+  background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;
+  max-width:92vw;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25);display:none
+}
+.login-box{max-width:420px;margin:28px auto;padding:0 14px}
+.login-logo{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:16px}
+.login-logo img{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 18px rgba(6,95,70,.25);margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <img src="./icon-192.png" alt="SEMMA">
+    <div style="min-width:0">
+      <div class="topbar-title">SEMMA Campo</div>
+      <div id="top-user" class="topbar-sub">Tucuruí – PA</div>
+    </div>
+  </div>
+  <div id="net-pill" class="net-pill">● Online</div>
+</div>
+
+<!-- TELA DE LOGIN -->
+<div id="view-login" class="login-box">
+  <div class="login-logo">
+    <img src="./icon-192.png" alt="Brasão Tucuruí">
+    <h1 style="margin:0;font-size:20px;color:#065f46">SEMMA Campo</h1>
+    <p style="margin:4px 0 0;font-size:12.5px;color:#475569">Fiscalização Ambiental, OCR e Guias de Pescado</p>
+  </div>
+  <div class="card">
+    <form id="form-login">
+      <label class="lbl">Usuário do Portal</label>
+      <input id="inp-login" type="text" autocomplete="username" required placeholder="Ex: vinicius.fiscal">
+      <label class="lbl">Senha</label>
+      <input id="inp-senha" type="password" autocomplete="current-password" required placeholder="Sua senha do Portal">
+      <div style="margin-top:14px">
+        <button id="btn-login" type="submit" class="btn btn-pri btn-full">🔐 Entrar no SEMMA Campo</button>
+      </div>
+    </form>
+    <div style="margin-top:12px;text-align:center">
+      <button type="button" class="btn btn-sec btn-sm" onclick="toggleConfigUrl()">⚙️ Configurar URL do Portal</button>
+    </div>
+    <div id="box-cfg-url" class="hidden" style="margin-top:10px">
+      <label class="lbl">URL /exec do 00 Portal</label>
+      <input id="inp-portal-url" type="text">
+      <button type="button" class="btn btn-pri btn-sm btn-full" style="margin-top:8px" onclick="salvarPortalUrl()">Salvar URL</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP PRINCIPAL -->
+<div id="view-app" class="wrap hidden">
+
+  <!-- BANNER DE FOTOS RECEBIDAS DO TIMESTAMP VIA COMPARTILHAR -->
+  <div id="shared-banner" class="shared-banner hidden">
+    <strong>📥 <span id="shared-count">0</span> foto(s) recebida(s) do Timestamp Camera!</strong>
+    <div style="margin-top:4px">Escolha abaixo um <strong>Dossiê do DFA</strong> ou uma <strong>Guia de Pescado</strong> para anexar e enviar direto.</div>
+  </div>
+
+  <!-- ABA 1: DFA DOSSIÊS E FOTOS -->
+  <section id="tab-dfa">
+    <div id="dfa-lista-box">
+      <div class="card">
+        <div class="row" style="margin-bottom:8px">
+          <h2 style="margin:0;flex:2">📂 Dossiês DFA</h2>
+          <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="sincronizarListas()">🔄 Atualizar</button>
+        </div>
+        <input id="dfa-busca" type="text" placeholder="Buscar por nome, nº notificação, bairro..." oninput="renderDossies()">
+      </div>
+      <div id="dfa-list"></div>
+    </div>
+
+    <div id="dfa-detalhe-box" class="hidden">
+      <div class="card">
+        <button type="button" class="btn btn-sec btn-sm" onclick="fecharDossie()">← Voltar à lista</button>
+        <h2 id="det-titulo" style="margin-top:10px">Dossiê</h2>
+        <p id="det-sub" class="sub"></p>
+
+        <div class="row" style="margin-top:8px">
+          <label class="btn btn-pri" style="margin:0;cursor:pointer">
+            🖼️ Timestamp / Galeria
+            <input id="dfa-file-gal" type="file" accept="image/*" multiple class="hidden" onchange="adicionarFotosFila(this.files, 'dfa', false)">
+          </label>
+          <label class="btn btn-sec" style="margin:0;cursor:pointer">
+            📸 Câmera Rápida
+            <input id="dfa-file-cam" type="file" accept="image/*" capture="environment" class="hidden" onchange="adicionarFotosFila(this.files, 'dfa', true)">
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span><strong>Estampar carimbo SEMMA</strong> (Data/Hora/GPS) só na Câmera Rápida<br><small style="color:#64748b">Fotos do Timestamp já vêm carimbadas e nunca são duplicadas</small></span>
+          <input id="chk-carimbo-dfa" type="checkbox" checked style="width:20px;height:20px;flex-shrink:0">
+        </div>
+
+        <div id="dfa-exif-box" class="exif-pill hidden"></div>
+        <div id="dfa-thumbs" class="thumbs"></div>
+
+        <label class="lbl">Legenda das fotos (data/hora adicionadas automaticamente)</label>
+        <input id="dfa-legenda" type="text" placeholder="Ex: Registro de vistoria em campo">
+
+        <div style="margin-top:12px">
+          <button id="btn-enviar-dfa" type="button" class="btn btn-pri btn-full" onclick="enviarFotosDfa()">⬆️ Enviar Fotos para o Dossiê</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📋 Atualização Rápida em Campo</h2>
+        <label class="lbl">Status do Dossiê</label>
+        <select id="dfa-status-sel">
+          <option value="EM ACOMPANHAMENTO">EM ACOMPANHAMENTO</option>
+          <option value="VISTORIA REALIZADA">VISTORIA REALIZADA</option>
+          <option value="AUTUADO">AUTUADO</option>
+          <option value="REGULARIZADO">REGULARIZADO</option>
+        </select>
+        <label class="lbl">Observação da diligência</label>
+        <textarea id="dfa-status-obs" placeholder="Resumo rápido do que foi constatado no local..."></textarea>
+        <button id="btn-status-dfa" type="button" class="btn btn-sec btn-full" style="margin-top:10px" onclick="salvarStatusDfa()">💾 Atualizar Status no DFA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 2: OCR DE NOTIFICAÇÃO / DOCUMENTO -->
+  <section id="tab-ocr" class="hidden">
+    <div class="card">
+      <h2>📄 Leitor OCR de Campo (Gemini IA)</h2>
+      <p class="sub">Fotografe a <strong>Notificação Ambiental em papel</strong> (ou documento) para o Gemini extrair os campos automaticamente e abrir um Dossiê no DFA.</p>
+      <div class="row">
+        <label class="btn btn-pri" style="margin:0;cursor:pointer">
+          📸 Fotografar Documento
+          <input id="ocr-file-cam" type="file" accept="image/*" capture="environment" class="hidden" onchange="executarOcrArquivo(this.files[0])">
+        </label>
+        <label class="btn btn-sec" style="margin:0;cursor:pointer">
+          🖼️ Galeria
+          <input id="ocr-file-gal" type="file" accept="image/*" class="hidden" onchange="executarOcrArquivo(this.files[0])">
+        </label>
+      </div>
+      <div id="ocr-status" style="margin-top:10px;font-size:12.5px;color:#475569"></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Novo Dossiê / Notificação de Campo</h2>
+      <label class="lbl">Nº Notificação (se houver)</label>
+      <input id="ocr-num" type="text" placeholder="Ex: 012/2027">
+      <label class="lbl">Nome / Razão Social *</label>
+      <input id="ocr-nome" type="text" placeholder="Nome do notificado ou empresa">
+      <div class="row">
+        <div><label class="lbl">CPF / CNPJ</label><input id="ocr-cpf" type="text"></div>
+        <div><label class="lbl">Telefone</label><input id="ocr-tel" type="text"></div>
+      </div>
+      <label class="lbl">Endereço</label>
+      <input id="ocr-end" type="text">
+      <div class="row">
+        <div><label class="lbl">Bairro</label><input id="ocr-bairro" type="text"></div>
+        <div><label class="lbl">Prazo (dias)</label><input id="ocr-prazo" type="number" value="15"></div>
+      </div>
+      <label class="lbl">Coordenadas GPS</label>
+      <div class="row">
+        <input id="ocr-gps" type="text" placeholder="-3.7661, -49.6725" style="flex:2">
+        <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="capturarGpsPara('ocr-gps')">📍 Pegar GPS</button>
+      </div>
+      <label class="lbl">Enquadramento Legal</label>
+      <input id="ocr-enq" type="text" placeholder="Ex: Lei Municipal nº 13.532/2024">
+      <label class="lbl">Resumo do Fato</label>
+      <textarea id="ocr-resumo" placeholder="Descrição objetiva da ocorrência..."></textarea>
+      <button id="btn-salvar-ocr" type="button" class="btn btn-pri btn-full" style="margin-top:12px" onclick="salvarNovoDossieCampo()">💾 Salvar Dossiê no 02 DFA</button>
+    </div>
+  </section>
+
+  <!-- ABA 3: GUIAS DE PESCADO -->
+  <section id="tab-guias" class="hidden">
+    <div id="guias-lista-box">
+      <div class="card">
+        <div class="row" style="margin-bottom:8px">
+          <h2 style="margin:0;flex:2">🐟 Guias de Pescado</h2>
+          <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="sincronizarListas()">🔄 Atualizar</button>
+        </div>
+        <input id="guias-busca" type="text" placeholder="Buscar por nº guia, emissor, motorista..." oninput="renderGuias()">
+      </div>
+      <div id="guias-list"></div>
+    </div>
+
+    <div id="guias-detalhe-box" class="hidden">
+      <div class="card">
+        <button type="button" class="btn btn-sec btn-sm" onclick="fecharGuia()">← Voltar às Guias</button>
+        <h2 id="gdet-titulo" style="margin-top:10px">Guia</h2>
+        <p id="gdet-sub" class="sub"></p>
+
+        <label class="lbl">Tipo de Foto da Guia</label>
+        <select id="guia-tipo-foto">
+          <option value="CARGA">🐟 Carga / Caixas de Pescado</option>
+          <option value="MOTORISTA">🪪 Documento do Motorista / Barqueiro</option>
+          <option value="DANFE">🧾 DANFE / Nota Fiscal</option>
+          <option value="VISTORIA">📸 Vistoria no Porto / Barreira</option>
+        </select>
+
+        <div class="row" style="margin-top:10px">
+          <label class="btn btn-pri" style="margin:0;cursor:pointer">
+            🖼️ Timestamp / Galeria
+            <input id="guia-file-gal" type="file" accept="image/*" multiple class="hidden" onchange="adicionarFotosFila(this.files, 'guia', false)">
+          </label>
+          <label class="btn btn-sec" style="margin:0;cursor:pointer">
+            📸 Câmera Rápida
+            <input id="guia-file-cam" type="file" accept="image/*" capture="environment" class="hidden" onchange="adicionarFotosFila(this.files, 'guia', true)">
+          </label>
+        </div>
+
+        <div id="guia-thumbs" class="thumbs"></div>
+
+        <label class="lbl">Observação (opcional)</label>
+        <input id="guia-obs" type="text" placeholder="Ex: Conferido no Porto de Tucuruí">
+
+        <div style="margin-top:12px" class="row">
+          <button id="btn-enviar-guia" type="button" class="btn btn-pri" onclick="enviarFotosGuia()">⬆️ Anexar na Guia</button>
+          <button id="btn-qr-guia" type="button" class="btn btn-sec" onclick="abrirVerificadorGuia()">🔍 Ver QR Público</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 4: FILA OFFLINE & PORTAL -->
+  <section id="tab-offline" class="hidden">
+    <div class="card">
+      <h2>📡 Fila Offline do Celular</h2>
+      <p class="sub">Fotos tiradas sem internet na zona rural ou no lago ficam guardadas aqui com segurança até você sincronizar.</p>
+      <button id="btn-sync-off" type="button" class="btn btn-pri btn-full" onclick="sincronizarFilaOffline()">☁️ Sincronizar Pendentes Agora</button>
+      <div id="offline-list" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Conta e Atalhos</h2>
+      <p id="perfil-info" class="sub"></p>
+      <div class="row">
+        <button type="button" class="btn btn-sec" onclick="abrirPortalCompleto()">🖥️ Portal Completo</button>
+        <button type="button" class="btn btn-err" onclick="sairApp()">🚪 Sair</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+<nav id="bnav" class="bnav hidden">
+  <button type="button" data-tab="dfa" class="active" onclick="mudarAba('dfa')"><span class="ico">📂</span><span>DFA</span></button>
+  <button type="button" data-tab="ocr" onclick="mudarAba('ocr')"><span class="ico">📄</span><span>OCR</span></button>
+  <button type="button" data-tab="guias" onclick="mudarAba('guias')"><span class="ico">🐟</span><span>Guias</span></button>
+  <button type="button" data-tab="offline" onclick="mudarAba('offline')"><span class="ico">📡</span><span>Offline</span><span id="off-badge" class="cnt hidden">0</span></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const PORTAL_URL_PADRAO = 'https://script.google.com/macros/s/AKfycbyjD901goilMQ24qji3YWzCRvTe8i9ZsG9MsXATARCbR5EMYvEXff5mo0ZH6mhOy_ub/exec';
+const LS_SESS = 'semma_campo_sess_v1';
+const LS_URL = 'semma_campo_portal_url_v1';
+const LS_CACHE_DFA = 'semma_campo_cache_dfa_v1';
+const LS_CACHE_GUIAS = 'semma_campo_cache_guias_v1';
+const IDB_NAME = 'semma_campo_offline_db';
+const IDB_STORE = 'fila_envios';
+
+let SESS = null;
+let DOSSIES = [];
+let GUIAS = [];
+let DOSSIE_SEL = null;
+let GUIA_SEL = null;
+let FOTOS_DFA = [];   // [{ name, dataUrl, exifGps, exifDate }]
+let FOTOS_GUIA = [];  // [{ name, dataUrl }]
+let SHARED_QUEUE = [];
+
+function getPortalUrl() {
+  return (localStorage.getItem(LS_URL) || PORTAL_URL_PADRAO).trim();
+}
+function toggleConfigUrl() {
+  const b = document.getElementById('box-cfg-url');
+  document.getElementById('inp-portal-url').value = getPortalUrl();
+  b.classList.toggle('hidden');
+}
+function salvarPortalUrl() {
+  const v = document.getElementById('inp-portal-url').value.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(v)) {
+    toast('Informe uma URL /exec válida do Apps Script.'); return;
+  }
+  localStorage.setItem(LS_URL, v);
+  document.getElementById('box-cfg-url').classList.add('hidden');
+  toast('URL do Portal salva!');
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+}
+function updateNetBadge() {
+  const pill = document.getElementById('net-pill');
+  if (navigator.onLine) {
+    pill.textContent = '● Online';
+    pill.classList.remove('off');
+  } else {
+    pill.textContent = '● Offline';
+    pill.classList.add('off');
+  }
+}
+window.addEventListener('online', () => { updateNetBadge(); toast('Internet voltou! Você pode sincronizar a fila offline.'); });
+window.addEventListener('offline', () => { updateNetBadge(); toast('Sem internet — fotos serão salvas na Fila Offline.'); });
+
+// ======================== API CALLS ========================
+async function postJson(url, payload) {
+  const resp = await fetch(url, {
+    method: 'POST',
+    credentials: 'omit',
+    body: JSON.stringify(payload)
+  });
+  return resp.json();
+}
+async function rpcDfa(fn, args) {
+  if (!SESS || !SESS.campo || !SESS.campo.dfaUrl) throw new Error('Módulo 02 DFA indisponível para este perfil.');
+  const r = await postJson(SESS.campo.dfaUrl, { portalToken: SESS.campo.dfaToken, fn, args: args || [] });
+  if (!r || !r.ok) throw new Error((r && r.erro) || 'Erro na comunicação com o 02 DFA.');
+  return r.res;
+}
+async function rpcGuias(fn, args) {
+  if (!SESS || !SESS.campo || !SESS.campo.guiasUrl) throw new Error('Módulo 03 DFA Guias indisponível para este perfil.');
+  const r = await postJson(SESS.campo.guiasUrl, { portalToken: SESS.campo.guiasToken, fn, args: args || [] });
+  if (!r || !r.ok) throw new Error((r && r.erro) || 'Erro na comunicação com o 03 DFA Guias.');
+  return r.res;
+}
+
+// ======================== INDEXEDDB OFFLINE ========================
+function abrirIdb() {
+  return new Promise((ok, err) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE, { keyPath: 'id', autoIncrement: true });
+      }
+    };
+    req.onsuccess = () => ok(req.result);
+    req.onerror = () => err(req.error);
+  });
+}
+async function salvarNaFilaOffline(item) {
+  const db = await abrirIdb();
+  return new Promise((ok, err) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).add(item);
+    tx.oncomplete = () => { atualizarBadgeOffline(); ok(); };
+    tx.onerror = () => err(tx.error);
+  });
+}
+async function listarFilaOffline() {
+  const db = await abrirIdb();
+  return new Promise((ok, err) => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).getAll();
+    req.onsuccess = () => ok(req.result || []);
+    req.onerror = () => err(req.error);
+  });
+}
+async function removerItemOffline(id) {
+  const db = await abrirIdb();
+  return new Promise((ok, err) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).delete(id);
+    tx.oncomplete = () => { atualizarBadgeOffline(); ok(); };
+    tx.onerror = () => err(tx.error);
+  });
+}
+async function atualizarBadgeOffline() {
+  try {
+    const itens = await listarFilaOffline();
+    const b = document.getElementById('off-badge');
+    if (itens.length > 0) { b.textContent = String(itens.length); b.classList.remove('hidden'); }
+    else b.classList.add('hidden');
+    renderOfflineList(itens);
+  } catch (e) {}
+}
+
+// ======================== EXIF GPS/DATA + COMPRESSÃO + CARIMBO ========================
+function lerExifBasico(arrayBuf) {
+  try {
+    const view = new DataView(arrayBuf);
+    if (view.getUint16(0, false) !== 0xFFD8) return {};
+    let offset = 2;
+    while (offset < view.byteLength) {
+      const marker = view.getUint16(offset, false);
+      offset += 2;
+      if (marker === 0xFFE1) {
+        if (view.getUint32(offset + 2, false) !== 0x45786966) return {};
+        const tiff = offset + 8;
+        const le = view.getUint16(tiff, false) === 0x4949;
+        const firstIfd = view.getUint32(tiff + 4, le);
+        let gpsOff = 0, exifOff = 0;
+        const entries = view.getUint16(tiff + firstIfd, le);
+        for (let i = 0; i < entries; i++) {
+          const e = tiff + firstIfd + 2 + i * 12;
+          const tag = view.getUint16(e, le);
+          if (tag === 0x8825) gpsOff = view.getUint32(e + 8, le);
+          if (tag === 0x8769) exifOff = view.getUint32(e + 8, le);
+        }
+        const out = {};
+        if (exifOff) {
+          const n = view.getUint16(tiff + exifOff, le);
+          for (let i = 0; i < n; i++) {
+            const e = tiff + exifOff + 2 + i * 12;
+            if (view.getUint16(e, le) === 0x9003) {
+              const strOff = tiff + view.getUint32(e + 8, le);
+              let s = '';
+              for (let k = 0; k < 19; k++) s += String.fromCharCode(view.getUint8(strOff + k));
+              out.date = s;
+            }
+          }
+        }
+        if (gpsOff) {
+          const readRat = (off) => view.getUint32(off, le) / (view.getUint32(off + 4, le) || 1);
+          const n = view.getUint16(tiff + gpsOff, le);
+          let latRef = 'S', lonRef = 'W', lat = null, lon = null;
+          for (let i = 0; i < n; i++) {
+            const e = tiff + gpsOff + 2 + i * 12;
+            const tag = view.getUint16(e, le);
+            if (tag === 1) latRef = String.fromCharCode(view.getUint8(e + 8));
+            if (tag === 3) lonRef = String.fromCharCode(view.getUint8(e + 8));
+            if (tag === 2) {
+              const o = tiff + view.getUint32(e + 8, le);
+              lat = readRat(o) + readRat(o + 8) / 60 + readRat(o + 16) / 3600;
+            }
+            if (tag === 4) {
+              const o = tiff + view.getUint32(e + 8, le);
+              lon = readRat(o) + readRat(o + 8) / 60 + readRat(o + 16) / 3600;
+            }
+          }
+          if (lat !== null && lon !== null && !isNaN(lat) && !isNaN(lon)) {
+            if (latRef === 'S') lat = -Math.abs(lat);
+            if (lonRef === 'W') lon = -Math.abs(lon);
+            out.gps = lat.toFixed(6) + ', ' + lon.toFixed(6);
+          }
+        }
+        return out;
+      } else if ((marker & 0xFF00) !== 0xFF00) break;
+      else offset += view.getUint16(offset, false);
+    }
+  } catch (e) {}
+  return {};
+}
+
+function obterGpsRapido() {
+  return new Promise(resolve => {
+    if (!navigator.geolocation) { resolve(''); return; }
+    navigator.geolocation.getCurrentPosition(
+      p => resolve(p.coords.latitude.toFixed(6) + ', ' + p.coords.longitude.toFixed(6)),
+      () => resolve(''),
+      { enableHighAccuracy: true, timeout: 4500, maximumAge: 60000 }
+    );
+  });
+}
+
+function formatarCarimboAgora() {
+  const d = new Date();
+  const p2 = n => String(n).padStart(2, '0');
+  return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} às ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+}
+
+async function processarImagem(file, estamparCarimbo, etiquetaRef) {
+  const buf = await file.arrayBuffer();
+  const exif = lerExifBasico(buf);
+  let gpsTxt = exif.gps || '';
+  if (estamparCarimbo && !gpsTxt) gpsTxt = await obterGpsRapido();
+
+  const imgUrl = URL.createObjectURL(file);
+  const img = await new Promise((ok, err) => {
+    const im = new Image();
+    im.onload = () => ok(im);
+    im.onerror = err;
+    im.src = imgUrl;
+  });
+  URL.revokeObjectURL(imgUrl);
+
+  const maxSide = 1400;
+  let w = img.width, h = img.height;
+  if (w > maxSide || h > maxSide) {
+    if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+    else { w = Math.round(w * maxSide / h); h = maxSide; }
+  }
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(img, 0, 0, w, h);
+
+  if (estamparCarimbo) {
+    const fs = Math.max(18, Math.round(w * 0.024));
+    const pad = Math.round(fs * 0.65);
+    const linhas = [
+      'SEMMA Tucuruí – PA • ' + formatarCarimboAgora(),
+      (etiquetaRef ? (etiquetaRef + (gpsTxt ? ' • ' : '')) : '') + (gpsTxt ? ('GPS: ' + gpsTxt) : '')
+    ].filter(Boolean);
+    ctx.font = 'bold ' + fs + 'px Arial, sans-serif';
+    const maxW = Math.max(...linhas.map(l => ctx.measureText(l).width));
+    const boxH = linhas.length * (fs + 6) + pad * 1.4;
+    ctx.fillStyle = 'rgba(0,0,0,0.62)';
+    ctx.fillRect(pad, h - boxH - pad, Math.min(w - pad * 2, maxW + pad * 2), boxH);
+    ctx.fillStyle = '#ffffff';
+    linhas.forEach((l, idx) => {
+      ctx.fillText(l, pad * 2, h - boxH - pad + pad + fs + idx * (fs + 6));
+    });
+  }
+
+  return {
+    name: file.name || ('foto_' + Date.now() + '.jpg'),
+    dataUrl: cv.toDataURL('image/jpeg', 0.80),
+    exifGps: exif.gps || '',
+    exifDate: exif.date || ''
+  };
+}
+
+// ======================== LOGIN E SESSÃO ========================
+document.getElementById('form-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('btn-login');
+  btn.disabled = true; btn.textContent = 'Entrando...';
+  try {
+    const res = await postJson(getPortalUrl(), {
+      acao: 'login',
+      login: document.getElementById('inp-login').value.trim(),
+      senha: document.getElementById('inp-senha').value,
+      manterConectado: true
+    });
+    if (!res || !res.ok) {
+      toast((res && res.msg) || 'Login ou senha inválidos.');
+      return;
+    }
+    SESS = res;
+    localStorage.setItem(LS_SESS, JSON.stringify(SESS));
+    iniciarApp();
+  } catch (err) {
+    toast('Falha ao conectar no Portal: ' + err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '🔐 Entrar no SEMMA Campo';
+  }
+});
+
+function iniciarApp() {
+  document.getElementById('view-login').classList.add('hidden');
+  document.getElementById('view-app').classList.remove('hidden');
+  document.getElementById('bnav').classList.remove('hidden');
+  const nome = (SESS.user && (SESS.user.nome || SESS.user.login)) || 'Servidor SEMMA';
+  const perf = (SESS.user && SESS.user.perfil) || '';
+  document.getElementById('top-user').textContent = nome + (perf ? (' • ' + perf) : '');
+  document.getElementById('perfil-info').textContent = 'Logado como ' + nome + ' (' + perf + ').';
+
+  try { DOSSIES = JSON.parse(localStorage.getItem(LS_CACHE_DFA) || '[]'); } catch (e) {}
+  try { GUIAS = JSON.parse(localStorage.getItem(LS_CACHE_GUIAS) || '[]'); } catch (e) {}
+  renderDossies();
+  renderGuias();
+  atualizarBadgeOffline();
+  verificarFotosCompartilhadas();
+  if (navigator.onLine) sincronizarListas();
+}
+
+async function sincronizarListas() {
+  if (!navigator.onLine) { toast('Você está offline. Exibindo dados salvos no aparelho.'); return; }
+  toast('Atualizando dossiês e guias...');
+  try {
+    if (SESS.campo && SESS.campo.dfaUrl) {
+      const d = await rpcDfa('carregarDadosIniciais', []);
+      if (d && Array.isArray(d.dossies)) {
+        DOSSIES = d.dossies;
+        localStorage.setItem(LS_CACHE_DFA, JSON.stringify(DOSSIES));
+        renderDossies();
+      }
+    }
+    if (SESS.campo && SESS.campo.guiasUrl) {
+      const g = await rpcGuias('getDadosIniciais', []);
+      if (g && Array.isArray(g.guias)) {
+        GUIAS = g.guias;
+        localStorage.setItem(LS_CACHE_GUIAS, JSON.stringify(GUIAS));
+        renderGuias();
+      }
+    }
+    toast('Dados atualizados!');
+  } catch (err) {
+    toast('Aviso ao atualizar: ' + err.message);
+  }
+}
+
+function mudarAba(aba) {
+  ['dfa', 'ocr', 'guias', 'offline'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== aba);
+  });
+  document.querySelectorAll('#bnav button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-tab') === aba);
+  });
+  if (aba === 'offline') atualizarBadgeOffline();
+}
+
+// ======================== SHARE TARGET (TIMESTAMP -> SEMMA CAMPO) ========================
+async function verificarFotosCompartilhadas() {
+  if (!location.search.includes('shared=1') || !('caches' in window)) return;
+  try {
+    const cache = await caches.open('semma-campo-shared-v1');
+    const metaResp = await cache.match('./__shared_meta.json');
+    if (!metaResp) return;
+    const meta = await metaResp.json();
+    SHARED_QUEUE = [];
+    for (const m of meta) {
+      const r = await cache.match(m.key);
+      if (!r) continue;
+      const blob = await r.blob();
+      const file = new File([blob], m.name, { type: m.type || 'image/jpeg' });
+      const proc = await processarImagem(file, false, '');
+      SHARED_QUEUE.push(proc);
+    }
+    await caches.delete('semma-campo-shared-v1');
+    history.replaceState({}, '', './index.html');
+    if (SHARED_QUEUE.length) {
+      document.getElementById('shared-count').textContent = String(SHARED_QUEUE.length);
+      document.getElementById('shared-banner').classList.remove('hidden');
+      toast(SHARED_QUEUE.length + ' foto(s) recebida(s) do Timestamp! Escolha o Dossiê ou Guia.');
+    }
+  } catch (e) {}
+}
+
+// ======================== ABA DFA ========================
+function renderDossies() {
+  const q = (document.getElementById('dfa-busca').value || '').trim().toLowerCase();
+  const list = DOSSIES.filter(d => !q || JSON.stringify(d).toLowerCase().includes(q)).slice(0, 60);
+  const el = document.getElementById('dfa-list');
+  if (!list.length) {
+    el.innerHTML = '<div class="card"><p class="sub" style="margin:0">Nenhum dossiê encontrado.</p></div>';
+    return;
+  }
+  el.innerHTML = list.map(d => {
+    const st = String(d.statusDossie || '');
+    const cls = st.includes('REGULAR') ? 'b-ok' : (d.semaforo === 'VENCIDO' ? 'b-err' : 'b-info');
+    return `<div class="item-card" onclick="abrirDossie('${esc(d.idDossie)}')">
+      <div class="item-head">
+        <div class="item-title">${esc(d.nomeRazao || d.idDossie)}</div>
+        <span class="badge ${cls}">${esc(st || 'ABERTO')}</span>
+      </div>
+      <div class="item-meta">
+        <strong>${esc(d.idDossie)}</strong>${d.numNotificacao ? ' • Notif. ' + esc(d.numNotificacao) : ''}${d.protocoloOrigem ? ' • Prot. ' + esc(d.protocoloOrigem) : ''}<br>
+        ${esc(d.endereco || '')}${d.bairro ? ' – ' + esc(d.bairro) : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function abrirDossie(id) {
+  DOSSIE_SEL = DOSSIES.find(x => String(x.idDossie) === String(id));
+  if (!DOSSIE_SEL) return;
+  document.getElementById('dfa-lista-box').classList.add('hidden');
+  document.getElementById('dfa-detalhe-box').classList.remove('hidden');
+  document.getElementById('det-titulo').textContent = DOSSIE_SEL.idDossie + ' — ' + (DOSSIE_SEL.nomeRazao || '');
+  document.getElementById('det-sub').textContent = (DOSSIE_SEL.endereco || '') + (DOSSIE_SEL.bairro ? ' – ' + DOSSIE_SEL.bairro : '') + (DOSSIE_SEL.numNotificacao ? ' • Notif. ' + DOSSIE_SEL.numNotificacao : '');
+  document.getElementById('dfa-status-sel').value = DOSSIE_SEL.statusDossie || 'EM ACOMPANHAMENTO';
+  FOTOS_DFA = [];
+  if (SHARED_QUEUE.length) {
+    FOTOS_DFA = SHARED_QUEUE.slice();
+    SHARED_QUEUE = [];
+    document.getElementById('shared-banner').classList.add('hidden');
+  }
+  renderThumbs('dfa');
+}
+function fecharDossie() {
+  DOSSIE_SEL = null;
+  document.getElementById('dfa-detalhe-box').classList.add('hidden');
+  document.getElementById('dfa-lista-box').classList.remove('hidden');
+}
+
+async function adicionarFotosFila(fileList, destino, isCam) {
+  if (!fileList || !fileList.length) return;
+  const estampar = destino === 'dfa' && isCam && document.getElementById('chk-carimbo-dfa').checked;
+  const ref = destino === 'dfa' ? (DOSSIE_SEL ? DOSSIE_SEL.idDossie : '') : (GUIA_SEL ? ('Guia ' + GUIA_SEL['Nº Guia']) : '');
+  toast('Processando ' + fileList.length + ' foto(s)...');
+  for (let i = 0; i < fileList.length; i++) {
+    const proc = await processarImagem(fileList[i], estampar, ref);
+    if (destino === 'dfa') FOTOS_DFA.push(proc);
+    else FOTOS_GUIA.push(proc);
+  }
+  renderThumbs(destino);
+  toast('Foto(s) pronta(s) para envio!');
+}
+
+function renderThumbs(destino) {
+  const arr = destino === 'dfa' ? FOTOS_DFA : FOTOS_GUIA;
+  const el = document.getElementById(destino === 'dfa' ? 'dfa-thumbs' : 'guia-thumbs');
+  el.innerHTML = arr.map((f, i) => `<div class="thumb"><img src="${f.dataUrl}" alt=""><button type="button" onclick="removerThumb('${destino}',${i})">✕</button></div>`).join('');
+  if (destino === 'dfa') {
+    const comGps = arr.find(f => f.exifGps);
+    const box = document.getElementById('dfa-exif-box');
+    if (comGps) {
+      box.textContent = '📍 GPS lido da foto Timestamp: ' + comGps.exifGps + (comGps.exifDate ? (' (' + comGps.exifDate + ')') : '');
+      box.classList.remove('hidden');
+    } else box.classList.add('hidden');
+  }
+}
+function removerThumb(destino, idx) {
+  if (destino === 'dfa') FOTOS_DFA.splice(idx, 1);
+  else FOTOS_GUIA.splice(idx, 1);
+  renderThumbs(destino);
+}
+
+async function enviarFotosDfa() {
+  if (!DOSSIE_SEL) return;
+  if (!FOTOS_DFA.length) { toast('Selecione ou tire ao menos 1 foto.'); return; }
+  const btn = document.getElementById('btn-enviar-dfa');
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  const baseLeg = document.getElementById('dfa-legenda').value.trim() || 'Registro fotográfico de fiscalização';
+  const leg = /\d{2}\/\d{2}\/\d{4}/.test(baseLeg) ? baseLeg : (baseLeg + ' — ' + formatarCarimboAgora());
+  const fiscal = (SESS.user && SESS.user.nome) || DOSSIE_SEL.fiscal || 'Fiscal SEMMA';
+
+  let enviados = 0, offlineQtd = 0;
+  for (const f of FOTOS_DFA) {
+    const payloadArgs = [DOSSIE_SEL.idDossie, DOSSIE_SEL.idPasta || '', f.name, f.dataUrl, leg, fiscal];
+    if (navigator.onLine) {
+      try {
+        await rpcDfa('uploadFotoDossie', payloadArgs);
+        enviados++;
+        continue;
+      } catch (e) {}
+    }
+    await salvarNaFilaOffline({
+      modulo: 'DFA_FOTO',
+      rotulo: 'DFA ' + DOSSIE_SEL.idDossie + ' — ' + f.name,
+      criadoEm: formatarCarimboAgora(),
+      thumb: f.dataUrl,
+      fn: 'uploadFotoDossie',
+      args: payloadArgs
+    });
+    offlineQtd++;
+  }
+  FOTOS_DFA = [];
+  renderThumbs('dfa');
+  btn.disabled = false; btn.textContent = '⬆️ Enviar Fotos para o Dossiê';
+  if (enviados && !offlineQtd) toast('✅ ' + enviados + ' foto(s) arquivada(s) no Dossiê!');
+  else if (offlineQtd) toast('📡 ' + offlineQtd + ' foto(s) salva(s) na Fila Offline (sincronize quando tiver sinal).');
+}
+
+async function salvarStatusDfa() {
+  if (!DOSSIE_SEL) return;
+  const st = document.getElementById('dfa-status-sel').value;
+  const obs = document.getElementById('dfa-status-obs').value.trim();
+  const fiscal = (SESS.user && SESS.user.nome) || DOSSIE_SEL.fiscal || 'Fiscal SEMMA';
+  const btn = document.getElementById('btn-status-dfa');
+  btn.disabled = true;
+  try {
+    await rpcDfa('atualizarStatusDossie', [DOSSIE_SEL.idDossie, st, obs, fiscal]);
+    DOSSIE_SEL.statusDossie = st;
+    document.getElementById('dfa-status-obs').value = '';
+    toast('✅ Status atualizado no 02 DFA!');
+  } catch (e) {
+    toast('Erro ao atualizar status: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ======================== ABA OCR ========================
+async function executarOcrArquivo(file) {
+  if (!file) return;
+  if (!navigator.onLine) { toast('O leitor OCR com IA precisa de internet.'); return; }
+  const st = document.getElementById('ocr-status');
+  st.textContent = '⏳ Comprimindo e enviando para leitura OCR (Gemini)...';
+  try {
+    const proc = await processarImagem(file, false, '');
+    const b64 = proc.dataUrl.split('base64,')[1];
+    const res = await rpcDfa('lerNotificacaoPapelIA', [b64, 'image/jpeg', proc.name]);
+    if (!res || !res.ok || !res.dados) {
+      st.textContent = '❌ ' + ((res && res.erro) || 'Não foi possível ler os campos.');
+      return;
+    }
+    const d = res.dados;
+    if (d.numNotificacao || d.numeroNotificacao) document.getElementById('ocr-num').value = d.numNotificacao || d.numeroNotificacao;
+    if (d.nomeRazao || d.nome) document.getElementById('ocr-nome').value = d.nomeRazao || d.nome;
+    if (d.cpfCnpj || d.cpf) document.getElementById('ocr-cpf').value = d.cpfCnpj || d.cpf;
+    if (d.telefone) document.getElementById('ocr-tel').value = d.telefone;
+    if (d.endereco) document.getElementById('ocr-end').value = d.endereco;
+    if (d.bairro) document.getElementById('ocr-bairro').value = d.bairro;
+    if (d.prazoDias) document.getElementById('ocr-prazo').value = d.prazoDias;
+    if (d.gps || proc.exifGps) document.getElementById('ocr-gps').value = d.gps || proc.exifGps;
+    if (d.enquadramento) document.getElementById('ocr-enq').value = d.enquadramento;
+    if (d.resumoFato || d.resumo) document.getElementById('ocr-resumo').value = d.resumoFato || d.resumo;
+    st.textContent = '✅ Campos preenchidos pela IA! Confira e clique em Salvar Dossiê.';
+    toast('Leitura OCR concluída!');
+  } catch (e) {
+    st.textContent = '❌ Erro no OCR: ' + e.message;
+  }
+}
+
+async function capturarGpsPara(inputId) {
+  toast('Capturando GPS...');
+  const g = await obterGpsRapido();
+  if (g) { document.getElementById(inputId).value = g; toast('📍 GPS capturado!'); }
+  else toast('Não foi possível obter GPS agora. Verifique a permissão de localização.');
+}
+
+async function salvarNovoDossieCampo() {
+  const nome = document.getElementById('ocr-nome').value.trim();
+  if (!nome) { toast('Informe o Nome / Razão Social.'); return; }
+  const hoje = new Date();
+  const iso = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
+  const payload = {
+    numNotificacao: document.getElementById('ocr-num').value.trim(),
+    nomeRazao: nome,
+    cpfCnpj: document.getElementById('ocr-cpf').value.trim(),
+    telefone: document.getElementById('ocr-tel').value.trim(),
+    endereco: document.getElementById('ocr-end').value.trim(),
+    bairro: document.getElementById('ocr-bairro').value.trim(),
+    prazoDias: Number(document.getElementById('ocr-prazo').value || 15),
+    dataCiencia: iso,
+    gps: document.getElementById('ocr-gps').value.trim(),
+    enquadramento: document.getElementById('ocr-enq').value.trim(),
+    resumoFato: document.getElementById('ocr-resumo').value.trim(),
+    fiscal: (SESS.user && SESS.user.nome) || 'Fiscal SEMMA'
+  };
+  const btn = document.getElementById('btn-salvar-ocr');
+  btn.disabled = true; btn.textContent = 'Salvando...';
+  try {
+    const res = await rpcDfa('salvarDossieNotificacao', [payload]);
+    toast('✅ Dossiê ' + ((res && res.idDossie) || '') + ' criado no 02 DFA!');
+    ['ocr-num','ocr-nome','ocr-cpf','ocr-tel','ocr-end','ocr-bairro','ocr-gps','ocr-enq','ocr-resumo'].forEach(id => { document.getElementById(id).value = ''; });
+    sincronizarListas();
+    mudarAba('dfa');
+  } catch (e) {
+    toast('Erro ao salvar dossiê: ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '💾 Salvar Dossiê no 02 DFA';
+  }
+}
+
+// ======================== ABA GUIAS DE PESCADO ========================
+function renderGuias() {
+  const q = (document.getElementById('guias-busca').value || '').trim().toLowerCase();
+  const list = GUIAS.filter(g => !q || JSON.stringify(g).toLowerCase().includes(q)).slice(0, 60);
+  const el = document.getElementById('guias-list');
+  if (!list.length) {
+    el.innerHTML = '<div class="card"><p class="sub" style="margin:0">Nenhuma guia encontrada.</p></div>';
+    return;
+  }
+  el.innerHTML = list.map(g => {
+    const num = g['Nº Guia'] || '';
+    const st = String(g['Status'] || '');
+    const cls = st === 'EMITIDA' ? 'b-ok' : (st === 'CANCELADA' ? 'b-err' : 'b-warn');
+    return `<div class="item-card" onclick="abrirGuia('${esc(num)}')">
+      <div class="item-head">
+        <div class="item-title">Guia ${esc(num)}</div>
+        <span class="badge ${cls}">${esc(st || '—')}</span>
+      </div>
+      <div class="item-meta">
+        <strong>Emissor:</strong> ${esc(g['Emissor'] || '—')}<br>
+        <strong>Motorista:</strong> ${esc(g['Motorista/Barqueiro'] || '—')} • <strong>Saída:</strong> ${esc(g['Data Saída'] || '—')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function abrirGuia(num) {
+  GUIA_SEL = GUIAS.find(x => String(x['Nº Guia']) === String(num));
+  if (!GUIA_SEL) return;
+  document.getElementById('guias-lista-box').classList.add('hidden');
+  document.getElementById('guias-detalhe-box').classList.remove('hidden');
+  document.getElementById('gdet-titulo').textContent = 'Guia ' + GUIA_SEL['Nº Guia'];
+  document.getElementById('gdet-sub').textContent = 'Emissor: ' + (GUIA_SEL['Emissor'] || '—') + ' • Motorista: ' + (GUIA_SEL['Motorista/Barqueiro'] || '—');
+  FOTOS_GUIA = [];
+  if (SHARED_QUEUE.length) {
+    FOTOS_GUIA = SHARED_QUEUE.slice();
+    SHARED_QUEUE = [];
+    document.getElementById('shared-banner').classList.add('hidden');
+  }
+  renderThumbs('guia');
+}
+function fecharGuia() {
+  GUIA_SEL = null;
+  document.getElementById('guias-detalhe-box').classList.add('hidden');
+  document.getElementById('guias-lista-box').classList.remove('hidden');
+}
+
+async function enviarFotosGuia() {
+  if (!GUIA_SEL) return;
+  if (!FOTOS_GUIA.length) { toast('Selecione ou tire ao menos 1 foto.'); return; }
+  const btn = document.getElementById('btn-enviar-guia');
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  const tipo = document.getElementById('guia-tipo-foto').value;
+  const obs = document.getElementById('guia-obs').value.trim();
+  const num = GUIA_SEL['Nº Guia'];
+
+  let enviados = 0, offlineQtd = 0;
+  for (const f of FOTOS_GUIA) {
+    const args = [num, tipo, f.name, f.dataUrl, obs];
+    if (navigator.onLine) {
+      try {
+        await rpcGuias('anexarFotoGuiaCampo', args);
+        enviados++;
+        continue;
+      } catch (e) {}
+    }
+    await salvarNaFilaOffline({
+      modulo: 'GUIA_FOTO',
+      rotulo: 'Guia ' + num + ' (' + tipo + ') — ' + f.name,
+      criadoEm: formatarCarimboAgora(),
+      thumb: f.dataUrl,
+      fn: 'anexarFotoGuiaCampo',
+      args: args
+    });
+    offlineQtd++;
+  }
+  FOTOS_GUIA = [];
+  renderThumbs('guia');
+  btn.disabled = false; btn.textContent = '⬆️ Anexar na Guia';
+  if (enviados && !offlineQtd) toast('✅ ' + enviados + ' foto(s) salva(s) na pasta da Guia ' + num + '!');
+  else if (offlineQtd) toast('📡 ' + offlineQtd + ' foto(s) guardada(s) na Fila Offline.');
+}
+
+function abrirVerificadorGuia() {
+  if (!GUIA_SEL) return;
+  const cod = GUIA_SEL['Código Verificação'] || '';
+  if (!cod) { toast('Esta guia não possui Código de Verificação.'); return; }
+  window.open('https://semmatucurui.github.io/verifica/?m=guias&v=' + encodeURIComponent(cod), '_blank');
+}
+
+// ======================== ABA OFFLINE & PORTAL ========================
+function renderOfflineList(itens) {
+  const el = document.getElementById('offline-list');
+  if (!itens.length) {
+    el.innerHTML = '<p class="sub" style="margin:0">Nenhum envio pendente na fila offline.</p>';
+    return;
+  }
+  el.innerHTML = itens.map(it => `<div class="item-card" style="cursor:default;display:flex;gap:10px;align-items:center">
+    <img src="${it.thumb}" style="width:52px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0">
+    <div style="min-width:0;flex:1">
+      <div class="item-title" style="font-size:13px">${esc(it.rotulo)}</div>
+      <div class="item-meta">${esc(it.criadoEm)}</div>
+    </div>
+    <button type="button" class="btn btn-sec btn-sm" onclick="removerItemOffline(${it.id})">🗑️</button>
+  </div>`).join('');
+}
+
+async function sincronizarFilaOffline() {
+  if (!navigator.onLine) { toast('Ainda sem internet. Tente novamente quando voltar o sinal.'); return; }
+  const itens = await listarFilaOffline();
+  if (!itens.length) { toast('Tudo já está sincronizado!'); return; }
+  const btn = document.getElementById('btn-sync-off');
+  btn.disabled = true; btn.textContent = 'Sincronizando...';
+  let ok = 0, falhas = 0;
+  for (const it of itens) {
+    try {
+      if (it.modulo === 'DFA_FOTO') await rpcDfa(it.fn, it.args);
+      else if (it.modulo === 'GUIA_FOTO') await rpcGuias(it.fn, it.args);
+      await removerItemOffline(it.id);
+      ok++;
+    } catch (e) { falhas++; }
+  }
+  btn.disabled = false; btn.textContent = '☁️ Sincronizar Pendentes Agora';
+  toast('Sincronização: ' + ok + ' enviado(s)' + (falhas ? (', ' + falhas + ' pendente(s)') : '!'));
+}
+
+function abrirPortalCompleto() {
+  const u = (SESS && SESS.campo && SESS.campo.portalUrl) || getPortalUrl();
+  window.open(u, '_blank');
+}
+
+async function sairApp() {
+  if (!confirm('Deseja sair da sua conta no SEMMA Campo?')) return;
+  try {
+    if (SESS && SESS.token && navigator.onLine) {
+      await postJson(getPortalUrl(), { acao: 'sair', token: SESS.token });
+    }
+  } catch (e) {}
+  SESS = null;
+  localStorage.removeItem(LS_SESS);
+  location.reload();
+}
+
+// ======================== BOOT ========================
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+updateNetBadge();
+(async function boot() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_SESS) || 'null');
+    if (saved && saved.token) {
+      SESS = saved;
+      iniciarApp();
+      if (navigator.onLine) {
+        const fresh = await postJson(getPortalUrl(), { acao: 'restaurar', token: saved.token });
+        if (fresh && fresh.ok) {
+          SESS = { ok: true, token: saved.token, user: fresh.user, campo: fresh.campo };
+          localStorage.setItem(LS_SESS, JSON.stringify(SESS));
+        }
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
