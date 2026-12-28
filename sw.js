@@ -1,5 +1,5 @@
-const CACHE_SHELL = 'semma-campo-shell-v3';
-const CACHE_SHARED = 'semma-campo-shared-v3';
+const CACHE_SHELL = 'semma-campo-shell-v4';
+const CACHE_SHARED = 'semma-campo-shared-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
