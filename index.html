@@ -545,6 +545,7 @@ textarea{min-height:80px;resize:vertical}
             </label>
           </div>
           <div id="pwaOcrStatus" class="sub" style="margin-top:10px;font-weight:700;color:#0f766e;"></div>
+          <button type="button" id="btnPwaOcrRetry" class="btn btn-sec btn-full btn-sm hidden" style="margin-top:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" onclick="reprocessarFalhasOcrPwa()">🔁 Reprocessar fotos com falha</button>
           <div id="pwaOcrProgWrap" class="hidden" style="margin-top:6px;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
             <div id="pwaOcrProgBar" style="height:100%;width:0%;background:#0f766e;transition:width .25s;"></div>
           </div>
@@ -1477,13 +1478,74 @@ updateNetBadge();
   } catch (e) {}
 })();
 
-// ======================== OCR CADASTRO EM LOTE (GUIAS DE PESCADO) ========================
+// ======================== OCR CADASTRO EM LOTE (GUIAS DE PESCADO v1.4) ========================
+const LS_PWA_OCR_FILA = 'semma_campo_ocr_fila_v1';
 let PWA_OCR_FILA = [];
+let PWA_OCR_FALHAS = [];
+
+function salvarFilaOcrLocalPwa_() {
+  try {
+    const leve = PWA_OCR_FILA.map(x => Object.assign({}, x, { arquivoCnh: null }));
+    localStorage.setItem(LS_PWA_OCR_FILA, JSON.stringify(leve));
+  } catch (e) {}
+}
+
+function restaurarFilaOcrLocalPwa_() {
+  if (PWA_OCR_FILA.length) return;
+  try {
+    const arr = JSON.parse(localStorage.getItem(LS_PWA_OCR_FILA) || '[]');
+    if (Array.isArray(arr) && arr.length) {
+      PWA_OCR_FILA = arr;
+      renderCardsOcrPwa_();
+    }
+  } catch (e) {}
+}
+
+function normalizarNomeOcrPwa_(s) {
+  return String(s || '')
+    .toUpperCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Z0-9\s]/g, ' ')
+    .replace(/\b(DE|DA|DO|DOS|DAS|E)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function nomesMesmaPessoaPwa_(n1, n2, d1, d2) {
+  const k1 = normalizarNomeOcrPwa_(n1);
+  const k2 = normalizarNomeOcrPwa_(n2);
+  if (!k1 || !k2) return false;
+  if (k1 === k2) return true;
+  if (d1.length >= 11 && d2.length >= 11 && d1 !== d2) return false;
+  const t1 = k1.split(' ').filter(w => w.length >= 2);
+  const t2 = k2.split(' ').filter(w => w.length >= 2);
+  if (t1.length >= 2 && t2.length >= 2 && t1[0] === t2[0] && t1[t1.length - 1] === t2[t2.length - 1]) return true;
+  return false;
+}
+
+function calcularPendenciasPwaMot_(it) {
+  const pend = [];
+  const cpfDig = String(it.doc || '').replace(/\D/g, '');
+  const meio = String(it.meioPadrao || 'RODOVIÁRIO').toUpperCase();
+  const cnhRaw = String(it.extra1 || '').trim();
+  const cnhDig = cnhRaw.replace(/\D/g, '');
+  const telDig = String(it.telefone || '').replace(/\D/g, '');
+  const placa = String(it.extra2 || '').trim();
+  if (cpfDig.length !== 11) pend.push('CPF');
+  if (meio === 'RODOVIÁRIO') { if (cnhDig.length !== 11) pend.push('CNH'); }
+  else { if (cnhRaw.length < 4) pend.push('Arrais/CIR'); }
+  if (telDig.length < 8) pend.push('Telefone');
+  if (placa.length < 3) pend.push('Placa/Barco');
+  if (!it.arquivoCnh) pend.push('Foto CNH/RG');
+  return pend;
+}
 
 function abrirOcrCadastrosGuiasPwa() {
   document.getElementById('guias-lista-box').classList.add('hidden');
   document.getElementById('guias-det-box').classList.add('hidden');
   document.getElementById('guias-ocr-box').classList.remove('hidden');
+  restaurarFilaOcrLocalPwa_();
   window.scrollTo(0, 0);
 }
 
@@ -1525,30 +1587,34 @@ function comprimirImagemOcrPwa_(file) {
 
 function mesclarOcrPwa_(item) {
   const docDig = String(item.doc || '').replace(/\D/g, '');
-  const nomeNorm = String(item.nome || '').toUpperCase().trim();
+  const cnhDig = item.tipo === 'MOTORISTA' ? String(item.extra1 || '').replace(/\D/g, '') : '';
   for (let i = 0; i < PWA_OCR_FILA.length; i++) {
     const x = PWA_OCR_FILA[i];
     if (x.tipo !== item.tipo) continue;
     const xDig = String(x.doc || '').replace(/\D/g, '');
-    if ((docDig.length >= 11 && xDig === docDig) || (nomeNorm && x.nome === nomeNorm)) {
-      if (!x.nome && item.nome) x.nome = item.nome;
+    const xCnh = x.tipo === 'MOTORISTA' ? String(x.extra1 || '').replace(/\D/g, '') : '';
+    const mesmoDoc = (docDig.length >= 11 && xDig === docDig);
+    const mesmaCnh = (cnhDig.length >= 9 && xCnh === cnhDig);
+    const mesmoNome = nomesMesmaPessoaPwa_(item.nome, x.nome, docDig, xDig);
+    if (mesmoDoc || mesmaCnh || mesmoNome) {
+      if (String(item.nome || '').length > String(x.nome || '').length) x.nome = item.nome;
       if (!x.doc && item.doc) x.doc = item.doc;
       if (!x.extra1 && item.extra1) x.extra1 = item.extra1;
       if (!x.extra2 && item.extra2) x.extra2 = item.extra2;
       if (!x.telefone && item.telefone) x.telefone = item.telefone;
       if (!x.obs && item.obs) x.obs = item.obs;
       if (!x.arquivoCnh && item.arquivoCnh) x.arquivoCnh = item.arquivoCnh;
+      x.mesclados = (x.mesclados || 1) + 1;
+      salvarFilaOcrLocalPwa_();
       return;
     }
   }
+  item.mesclados = 1;
   PWA_OCR_FILA.push(item);
+  salvarFilaOcrLocalPwa_();
 }
 
-async function lerFotosOcrGuiasPwa(inputEl) {
-  const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
-  if (!files.length) return;
-  if (!navigator.onLine) { toast('Precisa de internet para ler o documento com o Gemini.'); inputEl.value = ''; return; }
-
+async function processarLoteOcrPwa_(listaArqs) {
   const pegarMot = document.getElementById('pwaOcrMot').checked;
   const pegarEmi = document.getElementById('pwaOcrEmi').checked;
   const pegarDes = document.getElementById('pwaOcrDes').checked;
@@ -1557,17 +1623,19 @@ async function lerFotosOcrGuiasPwa(inputEl) {
   const stEl = document.getElementById('pwaOcrStatus');
   const pwEl = document.getElementById('pwaOcrProgWrap');
   const pbEl = document.getElementById('pwaOcrProgBar');
+  const btnRetry = document.getElementById('btnPwaOcrRetry');
   pwEl.classList.remove('hidden');
-  let erros = 0;
+  const novasFalhas = [];
 
-  for (let i = 0; i < files.length; i++) {
-    stEl.textContent = '⏳ Lendo foto ' + (i + 1) + ' de ' + files.length + '...';
-    pbEl.style.width = Math.round(((i + 0.3) / files.length) * 100) + '%';
+  for (let i = 0; i < listaArqs.length; i++) {
+    stEl.textContent = '⏳ Lendo foto ' + (i + 1) + ' de ' + listaArqs.length + '...';
+    pbEl.style.width = Math.round(((i + 0.3) / listaArqs.length) * 100) + '%';
+    if (i > 0) await new Promise(r => setTimeout(r, 600));
     try {
-      const arq = await comprimirImagemOcrPwa_(files[i]);
+      const arq = listaArqs[i];
       const res = await rpcGuias('lerDocumentoCadastroGuiasIA', [arq.base64, arq.mimeType, arq.nome]);
       if (!res || !res.ok) {
-        erros++;
+        novasFalhas.push(arq);
         toast('⚠️ Foto ' + (i + 1) + ': ' + ((res && res.erro) || 'não foi possível ler'));
       } else {
         const ehDocMot = (res.tipoDocumento === 'CNH_RG' || res.tipoDocumento === 'MISTO');
@@ -1602,15 +1670,40 @@ async function lerFotosOcrGuiasPwa(inputEl) {
         renderCardsOcrPwa_();
       }
     } catch (err) {
-      erros++;
+      novasFalhas.push(listaArqs[i]);
       toast('⚠️ Erro na foto ' + (i + 1) + ': ' + (err.message || err));
     }
-    pbEl.style.width = Math.round(((i + 1) / files.length) * 100) + '%';
+    pbEl.style.width = Math.round(((i + 1) / listaArqs.length) * 100) + '%';
   }
 
-  inputEl.value = '';
-  stEl.textContent = '✅ Leitura concluída (' + files.length + ' foto(s)' + (erros ? ', ' + erros + ' falha(s)' : '') + ').';
+  PWA_OCR_FALHAS = novasFalhas;
+  if (novasFalhas.length) {
+    btnRetry.classList.remove('hidden');
+    btnRetry.textContent = '🔁 Reprocessar ' + novasFalhas.length + ' foto(s) com falha';
+  } else {
+    btnRetry.classList.add('hidden');
+  }
+  stEl.textContent = '✅ Leitura concluída (' + listaArqs.length + ' foto(s)' + (novasFalhas.length ? ', ' + novasFalhas.length + ' falha(s)' : '') + ').';
   setTimeout(() => pwEl.classList.add('hidden'), 1200);
+}
+
+async function lerFotosOcrGuiasPwa(inputEl) {
+  const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+  if (!files.length) return;
+  if (!navigator.onLine) { toast('Precisa de internet para ler o documento com o Gemini.'); inputEl.value = ''; return; }
+  const comprimidos = [];
+  for (let i = 0; i < files.length; i++) {
+    try { comprimidos.push(await comprimirImagemOcrPwa_(files[i])); } catch (e) {}
+  }
+  inputEl.value = '';
+  if (comprimidos.length) await processarLoteOcrPwa_(comprimidos);
+}
+
+async function reprocessarFalhasOcrPwa() {
+  if (!PWA_OCR_FALHAS.length) return;
+  const copia = PWA_OCR_FALHAS.slice();
+  PWA_OCR_FALHAS = [];
+  await processarLoteOcrPwa_(copia);
 }
 
 function renderCardsOcrPwa_() {
@@ -1626,24 +1719,33 @@ function renderCardsOcrPwa_() {
   wrap.classList.remove('hidden');
   cnt.textContent = String(PWA_OCR_FILA.length);
   box.innerHTML = PWA_OCR_FILA.map((it, i) => {
-    const tit = it.tipo === 'MOTORISTA' ? ('🪪 Motorista' + (it.arquivoCnh ? ' 📎 CNH' : '')) : (it.tipo === 'EMISSOR' ? '🐟 Emissor' : '📦 Destinatário');
+    let tit = it.tipo === 'MOTORISTA' ? ('🪪 Motorista' + (it.arquivoCnh ? ' 📎 CNH' : '')) : (it.tipo === 'EMISSOR' ? '🐟 Emissor' : '📦 Destinatário');
+    if (it.mesclados > 1) tit += ' • 🔗 ' + it.mesclados + ' fotos';
     const lbl1 = it.tipo === 'MOTORISTA' ? 'CNH / Arrais' : 'Endereço';
     const lbl2 = it.tipo === 'MOTORISTA' ? 'Placa / Embarcação' : 'Município';
+    let pendBadge = '';
+    if (it.tipo === 'MOTORISTA') {
+      const pend = calcularPendenciasPwaMot_(it);
+      pendBadge = pend.length
+        ? `<div style="margin-bottom:6px;padding:4px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;">⚠️ Pendências: falta ${esc(pend.join(', '))}</div>`
+        : `<div style="margin-bottom:6px;padding:4px 8px;border-radius:6px;background:#d1fae5;color:#065f46;font-size:11.5px;font-weight:700;">✅ Cadastro completo</div>`;
+    }
     return `<div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;">
-          <input type="checkbox" ${it.marcado ? 'checked' : ''} onchange="PWA_OCR_FILA[${i}].marcado=this.checked" style="width:17px;height:17px;"> ${tit}
+          <input type="checkbox" ${it.marcado ? 'checked' : ''} onchange="PWA_OCR_FILA[${i}].marcado=this.checked;salvarFilaOcrLocalPwa_()" style="width:17px;height:17px;"> ${tit}
         </label>
-        <button type="button" class="btn btn-sec btn-sm" style="padding:3px 8px;" onclick="PWA_OCR_FILA.splice(${i},1);renderCardsOcrPwa_()">✕</button>
+        <button type="button" class="btn btn-sec btn-sm" style="padding:3px 8px;" onclick="PWA_OCR_FILA.splice(${i},1);salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()">✕</button>
       </div>
-      <input type="text" value="${esc(it.nome)}" placeholder="Nome completo" onchange="PWA_OCR_FILA[${i}].nome=this.value.toUpperCase()" style="margin-bottom:6px;">
+      ${pendBadge}
+      <input type="text" value="${esc(it.nome)}" placeholder="Nome completo" onchange="PWA_OCR_FILA[${i}].nome=this.value.toUpperCase();salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()" style="margin-bottom:6px;">
       <div class="row" style="gap:6px;margin-bottom:6px;">
-        <input type="text" value="${esc(it.doc)}" placeholder="CPF / CNPJ" onchange="PWA_OCR_FILA[${i}].doc=this.value">
-        <input type="text" value="${esc(it.telefone)}" placeholder="Telefone" onchange="PWA_OCR_FILA[${i}].telefone=this.value">
+        <input type="text" value="${esc(it.doc)}" placeholder="CPF / CNPJ" onchange="PWA_OCR_FILA[${i}].doc=this.value;salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()">
+        <input type="text" value="${esc(it.telefone)}" placeholder="Telefone" onchange="PWA_OCR_FILA[${i}].telefone=this.value;salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()">
       </div>
       <div class="row" style="gap:6px;">
-        <input type="text" value="${esc(it.extra1)}" placeholder="${lbl1}" onchange="PWA_OCR_FILA[${i}].extra1=this.value">
-        <input type="text" value="${esc(it.extra2)}" placeholder="${lbl2}" onchange="PWA_OCR_FILA[${i}].extra2=this.value.toUpperCase()">
+        <input type="text" value="${esc(it.extra1)}" placeholder="${lbl1}" onchange="PWA_OCR_FILA[${i}].extra1=this.value;salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()">
+        <input type="text" value="${esc(it.extra2)}" placeholder="${lbl2}" onchange="PWA_OCR_FILA[${i}].extra2=this.value.toUpperCase();salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()">
       </div>
     </div>`;
   }).join('');
@@ -1651,6 +1753,9 @@ function renderCardsOcrPwa_() {
 
 function limparOcrGuiasPwa() {
   PWA_OCR_FILA = [];
+  PWA_OCR_FALHAS = [];
+  try { localStorage.removeItem(LS_PWA_OCR_FILA); } catch (e) {}
+  document.getElementById('btnPwaOcrRetry').classList.add('hidden');
   renderCardsOcrPwa_();
   document.getElementById('pwaOcrStatus').textContent = '';
 }
@@ -1692,6 +1797,7 @@ async function salvarLoteOcrGuiasPwa() {
     toast(msg);
     document.getElementById('pwaOcrStatus').textContent = msg;
     PWA_OCR_FILA = [];
+    try { localStorage.removeItem(LS_PWA_OCR_FILA); } catch (e) {}
     renderCardsOcrPwa_();
   } catch (err) {
     toast('❌ Erro ao salvar: ' + (err.message || err));
