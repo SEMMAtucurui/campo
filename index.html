@@ -1079,7 +1079,7 @@ function renderDenuncias() {
     const isPoda = /PODA|REDE EL|EQUATORIAL|ÁRVORE|ARVORE/i.test((x.assunto || '') + ' ' + (x.descricao || ''));
     const btnTxt = temDos ? (window.semmaIcon('folder-open', 'Dossiê') + 'Dossiê ' + esc(x.dossieVinculado)) : (window.semmaIcon('file-edit', 'Abrir Notificação') + 'Abrir Notificação');
     const cls = temDos ? 'b-ok' : (x.prioridade === 'ALTA' || x.prioridade === 'URGENTE' ? 'b-err' : 'b-warn');
-    const endFull = [x.endereco, x.bairro, 'Tucuruí - PA'].filter(Boolean).join(', ');
+    const temRota = Boolean(x.gps || x.coordenadas || x.endereco || x.bairro);
     return `<div class="item-card" style="cursor:default">
       <div class="item-head">
         <div class="item-title">Protocolo ${esc(x.numero)}</div>
@@ -1092,7 +1092,7 @@ function renderDenuncias() {
       <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" class="btn ${temDos ? 'btn-pri' : 'btn-sec'} btn-sm" onclick="clicarDenuncia('${esc(x.numero)}')">${btnTxt}</button>
         ${isPoda ? `<button type="button" class="btn btn-pri btn-sm" onclick="abrirPodaEquatorial('${esc(x.numero)}')">${window.semmaIcon('trees', 'Vistoria Equatorial')}Vistoria Equatorial</button>` : ''}
-        ${x.endereco ? `<button type="button" class="btn btn-sec btn-sm" onclick="abrirMaps('${esc(endFull)}')">${window.semmaIcon('map', 'Rota')}Rota</button>` : ''}
+        ${temRota ? `<button type="button" class="btn btn-sec btn-sm" onclick="abrirRotaDenuncia('${esc(x.numero)}')">${window.semmaIcon('map', 'Rota')}Rota</button>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -1388,13 +1388,65 @@ function rmThumb(destino, idx) {
 }
 
 // ======================== ROTA MAPS, VOZ E PODA EQUATORIAL ========================
+function extrairCoordenadaMaps_(texto) {
+  if (!texto) return '';
+  const s = String(texto);
+  const m = s.match(/(-?\d{1,2}[.,]\d{3,})\s*[,;\s]\s*(-?\d{1,3}[.,]\d{3,})/);
+  if (!m) return '';
+  const lat = parseFloat(m[1].replace(',', '.'));
+  const lng = parseFloat(m[2].replace(',', '.'));
+  if (!isFinite(lat) || !isFinite(lng)) return '';
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return '';
+  return lat + ',' + lng;
+}
+function normalizarComparacaoMaps_(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+function limparEnderecoMaps_(endereco, bairro) {
+  const gps = extrairCoordenadaMaps_((endereco || '') + ' ' + (bairro || ''));
+  if (gps) return gps;
+  let end = String(endereco || '').trim();
+  if (end) {
+    end = end.replace(/\([^)]*\)/g, ' ');
+    end = end.replace(/\b(pr[oó]xim[oa]|prox\.?|em\s+frente|ao\s+lado|atr[aá]s\s+d[eao]|ponto\s+de\s+refer[eê]ncia|refer[eê]ncia|ref\.?\s*:?).*$/i, '');
+    end = end.replace(/\b(s\s*\/\s*n|s\.n\.?|sem\s+n[uú]mero)\b/gi, '');
+    end = end.replace(/\b(quadra|qd\.?|lote|lt\.?)\s*[0-9a-zA-Z\/-]+/gi, '');
+    end = end.replace(/\b(n[º°o]\.?|num\.?)\s*/gi, '');
+    end = end.replace(/\s*[,;-]\s*[,;-]+/g, ', ').replace(/\s{2,}/g, ' ').replace(/^[\s,;-]+|[\s,;-]+$/g, '');
+  }
+  const b = String(bairro || '').trim();
+  const partes = [];
+  if (end) partes.push(end);
+  if (b && !normalizarComparacaoMaps_(end).includes(normalizarComparacaoMaps_(b))) {
+    partes.push(b);
+  }
+  const combinado = partes.join(', ');
+  if (!combinado) return '';
+  if (!normalizarComparacaoMaps_(combinado).includes('tucurui')) {
+    partes.push('Tucuruí - PA');
+  }
+  if (!normalizarComparacaoMaps_(partes.join(', ')).includes('brasil')) {
+    partes.push('Brasil');
+  }
+  return partes.join(', ');
+}
 function abrirMaps(destinoTexto) {
   if (!destinoTexto) { toast('Sem endereço ou GPS informado.'); return; }
-  window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(destinoTexto), '_blank');
+  const gps = extrairCoordenadaMaps_(destinoTexto);
+  const destino = gps || String(destinoTexto).trim();
+  window.open('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destino) + '&travelmode=driving', '_blank');
+}
+function abrirRotaDenuncia(numProto) {
+  const item = FILA.find(x => String(x.numero) === String(numProto));
+  if (!item) return;
+  const gps = extrairCoordenadaMaps_(item.gps || item.coordenadas || item.endereco || item.descricao || '');
+  const destino = gps || limparEnderecoMaps_(item.endereco, item.bairro);
+  abrirMaps(destino);
 }
 function abrirRotaDossieAtual() {
   if (!DOSSIE_SEL) return;
-  const q = DOSSIE_SEL.gps || [DOSSIE_SEL.endereco, DOSSIE_SEL.bairro, 'Tucuruí - PA'].filter(Boolean).join(', ');
+  const gps = extrairCoordenadaMaps_(DOSSIE_SEL.gps || DOSSIE_SEL.endereco || '');
+  const q = gps || limparEnderecoMaps_(DOSSIE_SEL.endereco, DOSSIE_SEL.bairro);
   abrirMaps(q);
 }
 
