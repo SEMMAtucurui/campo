@@ -664,13 +664,82 @@ async function rpcGuias(fn, args) {
 }
 
 // ======================== FILA OFFLINE ========================
+const IDB_STORE_CACHE = 'kv_cache';
+window.__SEMMA_PWA_BOOT_T0__ = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+
 function abrirIdb() {
   return new Promise((ok, err) => {
-    const req = indexedDB.open(IDB_NAME, 1);
-    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE, { keyPath: 'id', autoIncrement: true }); };
+    const req = indexedDB.open(IDB_NAME, 2);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE, { keyPath: 'id', autoIncrement: true });
+      }
+      if (!req.result.objectStoreNames.contains(IDB_STORE_CACHE)) {
+        req.result.createObjectStore(IDB_STORE_CACHE, { keyPath: 'k' });
+      }
+    };
     req.onsuccess = () => ok(req.result);
     req.onerror = () => err(req.error);
   });
+}
+async function salvarCacheIdb_(chave, valor) {
+  try {
+    const db = await abrirIdb();
+    return await new Promise((ok, err) => {
+      const tx = db.transaction(IDB_STORE_CACHE, 'readwrite');
+      tx.objectStore(IDB_STORE_CACHE).put({ k: chave, v: valor, ts: Date.now() });
+      tx.oncomplete = () => ok(true);
+      tx.onerror = () => err(tx.error);
+    });
+  } catch (e) {
+    if (e && (e.name === 'QuotaExceededError' || String(e).indexOf('Quota') !== -1)) {
+      toast('⚠️ Memória do aparelho quase cheia! Sincronize as pendências para liberar espaço.');
+    } else {
+      console.warn('[SEMMA CAMPO] Falha ao salvar cache IndexedDB (' + chave + '):', e);
+    }
+    return false;
+  }
+}
+async function lerCacheIdb_(chave, fallbackLsKey) {
+  try {
+    const db = await abrirIdb();
+    const val = await new Promise((ok, err) => {
+      const tx = db.transaction(IDB_STORE_CACHE, 'readonly');
+      const req = tx.objectStore(IDB_STORE_CACHE).get(chave);
+      req.onsuccess = () => ok(req.result ? req.result.v : null);
+      req.onerror = () => err(req.error);
+    });
+    if (val !== null && val !== undefined) return val;
+  } catch (e) {
+    console.warn('[SEMMA CAMPO] Falha ao ler cache IndexedDB (' + chave + '):', e);
+  }
+  if (fallbackLsKey) {
+    try {
+      const raw = localStorage.getItem(fallbackLsKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        salvarCacheIdb_(chave, parsed).then(ok => {
+          if (ok) { try { localStorage.removeItem(fallbackLsKey); } catch (_eRm) {} }
+        });
+        return parsed;
+      }
+    } catch (_eLs) {}
+  }
+  return null;
+}
+async function removerCacheIdb_(chave, fallbackLsKey) {
+  try {
+    const db = await abrirIdb();
+    await new Promise((ok, err) => {
+      const tx = db.transaction(IDB_STORE_CACHE, 'readwrite');
+      tx.objectStore(IDB_STORE_CACHE).delete(chave);
+      tx.oncomplete = () => ok(true);
+      tx.onerror = () => err(tx.error);
+    });
+  } catch (e) {
+    console.warn('[SEMMA CAMPO] Falha ao remover cache IndexedDB (' + chave + '):', e);
+  }
+  if (fallbackLsKey) { try { localStorage.removeItem(fallbackLsKey); } catch (_eRm) {} }
 }
 async function salvarNaFilaOffline(item) {
   const db = await abrirIdb();
@@ -834,11 +903,22 @@ function iniciarApp() {
   document.getElementById('hello-nome').textContent = 'Olá, ' + primeiro + '!';
   document.getElementById('perfil-info').textContent = 'Conectado como ' + nome + ' (' + ((SESS.user && SESS.user.perfil) || '') + ').';
 
-  try { FILA = JSON.parse(localStorage.getItem(LS_CACHE_FILA) || '[]'); } catch (e) {}
-  try { DOSSIES = JSON.parse(localStorage.getItem(LS_CACHE_DFA) || '[]'); } catch (e) {}
-  try { GUIAS = JSON.parse(localStorage.getItem(LS_CACHE_GUIAS) || '[]'); } catch (e) {}
-  atualizarContadoresHome();
-  renderDenuncias(); renderDossies(); renderGuias();
+  Promise.all([
+    lerCacheIdb_(LS_CACHE_FILA, LS_CACHE_FILA),
+    lerCacheIdb_(LS_CACHE_DFA, LS_CACHE_DFA),
+    lerCacheIdb_(LS_CACHE_GUIAS, LS_CACHE_GUIAS)
+  ]).then(([cFila, cDos, cGuias]) => {
+    if (Array.isArray(cFila)) FILA = cFila;
+    if (Array.isArray(cDos)) DOSSIES = cDos;
+    if (Array.isArray(cGuias)) GUIAS = cGuias;
+    atualizarContadoresHome();
+    renderDenuncias(); renderDossies(); renderGuias();
+    try {
+      const _t1 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      const _ms = Math.round(_t1 - (window.__SEMMA_PWA_BOOT_T0__ || _t1));
+      console.info('[SEMMA CAMPO PWA v1.5] Boot local (IndexedDB) em ' + _ms + ' ms | Fila: ' + FILA.length + ' | Dossiês: ' + DOSSIES.length + ' | Guias: ' + GUIAS.length);
+    } catch (_eLog) {}
+  });
   atualizarBadgeOffline();
   verificarFotosCompartilhadas();
   if (navigator.onLine) sincronizarTudo();
@@ -872,12 +952,12 @@ async function sincronizarTudo() {
         rpcDfa('carregarDadosIniciais', []),
         rpcDfa('listarFilaProtocoloDFA', [])
       ]);
-      if (d && Array.isArray(d.dossies)) { DOSSIES = d.dossies; localStorage.setItem(LS_CACHE_DFA, JSON.stringify(DOSSIES)); }
-      if (f && Array.isArray(f.itens)) { FILA = f.itens; localStorage.setItem(LS_CACHE_FILA, JSON.stringify(FILA)); }
+      if (d && Array.isArray(d.dossies)) { DOSSIES = d.dossies; await salvarCacheIdb_(LS_CACHE_DFA, DOSSIES); }
+      if (f && Array.isArray(f.itens)) { FILA = f.itens; await salvarCacheIdb_(LS_CACHE_FILA, FILA); }
     }
     if (SESS.campo && SESS.campo.guiasUrl) {
       const g = await rpcGuias('getDadosIniciais', []);
-      if (g && Array.isArray(g.guias)) { GUIAS = g.guias; localStorage.setItem(LS_CACHE_GUIAS, JSON.stringify(GUIAS)); }
+      if (g && Array.isArray(g.guias)) { GUIAS = g.guias; await salvarCacheIdb_(LS_CACHE_GUIAS, GUIAS); }
     }
     atualizarContadoresHome();
     renderDenuncias(); renderDossies(); renderGuias();
@@ -1478,7 +1558,7 @@ updateNetBadge();
   } catch (e) {}
 })();
 
-// ======================== OCR CADASTRO EM LOTE (GUIAS DE PESCADO v1.4) ========================
+// ======================== OCR CADASTRO EM LOTE (GUIAS DE PESCADO v1.5) ========================
 const LS_PWA_OCR_FILA = 'semma_campo_ocr_fila_v1';
 let PWA_OCR_FILA = [];
 let PWA_OCR_FALHAS = [];
@@ -1486,19 +1566,20 @@ let PWA_OCR_FALHAS = [];
 function salvarFilaOcrLocalPwa_() {
   try {
     const leve = PWA_OCR_FILA.map(x => Object.assign({}, x, { arquivoCnh: null }));
-    localStorage.setItem(LS_PWA_OCR_FILA, JSON.stringify(leve));
-  } catch (e) {}
+    salvarCacheIdb_(LS_PWA_OCR_FILA, leve);
+  } catch (e) {
+    console.warn('[SEMMA CAMPO] Erro ao salvar fila OCR:', e);
+  }
 }
 
 function restaurarFilaOcrLocalPwa_() {
   if (PWA_OCR_FILA.length) return;
-  try {
-    const arr = JSON.parse(localStorage.getItem(LS_PWA_OCR_FILA) || '[]');
-    if (Array.isArray(arr) && arr.length) {
+  lerCacheIdb_(LS_PWA_OCR_FILA, LS_PWA_OCR_FILA).then(arr => {
+    if (!PWA_OCR_FILA.length && Array.isArray(arr) && arr.length) {
       PWA_OCR_FILA = arr;
       renderCardsOcrPwa_();
     }
-  } catch (e) {}
+  });
 }
 
 function normalizarNomeOcrPwa_(s) {
@@ -1754,7 +1835,7 @@ function renderCardsOcrPwa_() {
 function limparOcrGuiasPwa() {
   PWA_OCR_FILA = [];
   PWA_OCR_FALHAS = [];
-  try { localStorage.removeItem(LS_PWA_OCR_FILA); } catch (e) {}
+  removerCacheIdb_(LS_PWA_OCR_FILA, LS_PWA_OCR_FILA);
   document.getElementById('btnPwaOcrRetry').classList.add('hidden');
   renderCardsOcrPwa_();
   document.getElementById('pwaOcrStatus').textContent = '';
@@ -1797,7 +1878,7 @@ async function salvarLoteOcrGuiasPwa() {
     toast(msg);
     document.getElementById('pwaOcrStatus').textContent = msg;
     PWA_OCR_FILA = [];
-    try { localStorage.removeItem(LS_PWA_OCR_FILA); } catch (e) {}
+    removerCacheIdb_(LS_PWA_OCR_FILA, LS_PWA_OCR_FILA);
     renderCardsOcrPwa_();
   } catch (err) {
     toast('❌ Erro ao salvar: ' + (err.message || err));

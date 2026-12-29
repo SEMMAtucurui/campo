@@ -1,5 +1,5 @@
-const CACHE_SHELL = 'semma-campo-shell-v5';
-const CACHE_SHARED = 'semma-campo-shared-v5';
+const CACHE_SHELL = 'semma-campo-shell-v6';
+const CACHE_SHARED = 'semma-campo-shared-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -53,7 +53,7 @@ self.addEventListener('fetch', event => {
         await cache.put('./__shared_meta.json', new Response(JSON.stringify(meta), {
           headers: { 'Content-Type': 'application/json' }
         }));
-      } catch (e) {}
+      } catch (e) { console.warn('[SEMMA CAMPO SW] Erro ao processar share-target:', e); }
       return Response.redirect('./index.html?shared=1', 303);
     })());
     return;
