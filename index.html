@@ -152,6 +152,81 @@ textarea{min-height:80px;resize:vertical}
 .login-logo{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:16px}
 .login-logo img{width:92px;height:92px;border-radius:22px;background:#fff;box-shadow:0 8px 22px rgba(6,95,70,.18);margin-bottom:10px}
 </style>
+  <style>
+    .semma-ic {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      min-height: 16px;
+      vertical-align: -3px;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+    .semma-ic-only {
+      margin-right: 0;
+    }
+    .ac-ico .semma-ic {
+      width: 26px;
+      height: 26px;
+      margin-right: 0;
+      vertical-align: 0;
+    }
+    .bnav button .ico .semma-ic {
+      width: 22px;
+      height: 22px;
+      margin-right: 0;
+      vertical-align: 0;
+    }
+  </style>
+  <script>
+  (function() {
+    var ICONS = {
+      'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      'settings': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+      'camera': '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+      'folder-open': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+      'fish': '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/>',
+      'inbox': '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+      'file-edit': '<path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/>',
+      'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+      'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+      'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+      'map-pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+      'mic': '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+      'check-circle': '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+      'trees': '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+      'map': '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/>',
+      'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+      'clipboard-list': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+      'save': '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+      'id-card': '<path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
+      'receipt': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+      'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      'package': '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+      'cloud': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+      'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      'monitor': '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+      'log-out': '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+      'home': '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+      'link': '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+      'loader': '<path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>',
+      'alert-circle': '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+      'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+      'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+      'paperclip': '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>'
+    };
+    window.semmaIcon = function(name, title, only) {
+      var paths = ICONS[name] || ICONS['clipboard-list'];
+      var escT = function(v) { return String(v).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); };
+      var t = title ? '<title>' + escT(title) + '</title>' : '';
+      var aria = title ? 'role="img" aria-label="' + escT(title) + '"' : 'aria-hidden="true"';
+      var cls = only ? 'semma-ic semma-ic-only' : 'semma-ic';
+      return '<svg class="' + cls + '" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' + aria + '>' + t + paths + '</svg>';
+    };
+  })();
+  </script>
 </head>
 <body>
 
@@ -180,11 +255,11 @@ textarea{min-height:80px;resize:vertical}
       <label class="lbl">Senha</label>
       <input id="inp-senha" type="password" autocomplete="current-password" required placeholder="Digite sua senha">
       <div style="margin-top:16px">
-        <button id="btn-login" type="submit" class="btn btn-pri btn-full">🔐 Entrar</button>
+        <button id="btn-login" type="submit" class="btn btn-pri btn-full"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Entrar"><title>Entrar</title><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Entrar</button>
       </div>
     </form>
     <div style="margin-top:12px;text-align:center">
-      <button type="button" class="btn btn-sec btn-sm" onclick="toggleConfigUrl()">⚙️ Endereço do Portal</button>
+      <button type="button" class="btn btn-sec btn-sm" onclick="toggleConfigUrl()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Endereço do Portal"><title>Endereço do Portal</title><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Endereço do Portal</button>
     </div>
     <div id="box-cfg-url" class="hidden" style="margin-top:10px">
       <label class="lbl">Link /exec do 00 Portal</label>
@@ -199,12 +274,12 @@ textarea{min-height:80px;resize:vertical}
 
   <!-- BANNER QUANDO CHEGAM FOTOS DO TIMESTAMP CAMERA -->
   <div id="shared-card" class="shared-card hidden">
-    <h3>📸 Você trouxe <span id="shared-count">0</span> foto(s) do Timestamp!</h3>
+    <h3><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fotos do Timestamp"><title>Fotos do Timestamp</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Você trouxe <span id="shared-count">0</span> foto(s) do Timestamp!</h3>
     <p>Toque abaixo onde você quer guardar essas fotos agora:</p>
     <div class="row">
-      <button type="button" class="btn btn-pri btn-sm" onclick="irPara('dossies')">📂 Dossiê já aberto</button>
-      <button type="button" class="btn btn-blue btn-sm" onclick="irPara('guias')">🐟 Guia de Pescado</button>
-      <button type="button" class="btn btn-sec btn-sm" onclick="irPara('denuncias')">📥 Nova Notificação</button>
+      <button type="button" class="btn btn-pri btn-sm" onclick="irPara('dossies')"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Dossiê já aberto"><title>Dossiê já aberto</title><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Dossiê já aberto</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="irPara('guias')"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Guia de Pescado"><title>Guia de Pescado</title><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></svg>Guia de Pescado</button>
+      <button type="button" class="btn btn-sec btn-sm" onclick="irPara('denuncias')"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Nova Notificação"><title>Nova Notificação</title><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Nova Notificação</button>
     </div>
   </div>
 
@@ -216,7 +291,7 @@ textarea{min-height:80px;resize:vertical}
     </div>
 
     <button type="button" class="action-card c-amber" onclick="irPara('denuncias')">
-      <div class="ac-ico">📥</div>
+      <div class="ac-ico"><svg class="semma-ic semma-ic-only" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Denúncias"><title>Denúncias</title><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div>
       <div class="ac-body">
         <div class="ac-title">Atender Denúncia do Protocolo</div>
         <div class="ac-desc">Escolha a denúncia, linke a Notificação (ou leia o papel pela câmera) e já envie as fotos.</div>
@@ -225,7 +300,7 @@ textarea{min-height:80px;resize:vertical}
     </button>
 
     <button type="button" class="action-card c-green" onclick="irPara('dossies')">
-      <div class="ac-ico">📂</div>
+      <div class="ac-ico"><svg class="semma-ic semma-ic-only" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Dossiês"><title>Dossiês</title><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></div>
       <div class="ac-body">
         <div class="ac-title">Enviar Fotos para Dossiê Aberto</div>
         <div class="ac-desc">Já tem dossiê ou notificação aberta? Toque aqui para mandar fotos do Timestamp.</div>
@@ -234,7 +309,7 @@ textarea{min-height:80px;resize:vertical}
     </button>
 
     <button type="button" class="action-card c-blue" onclick="irPara('guias')">
-      <div class="ac-ico">🐟</div>
+      <div class="ac-ico"><svg class="semma-ic semma-ic-only" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Guias de Pescado"><title>Guias de Pescado</title><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></svg></div>
       <div class="ac-body">
         <div class="ac-title">Fotos de Guia de Pescado</div>
         <div class="ac-desc">Guia emitida? Toque nela e anexe fotos da carga, do motorista ou da DANFE.</div>
@@ -244,9 +319,9 @@ textarea{min-height:80px;resize:vertical}
 
     <div class="card" style="padding:12px">
       <div class="row">
-        <button type="button" class="btn btn-sec btn-sm" onclick="abrirNovaNotificacaoAvulsa()">📝 Nova Notificação sem Protocolo</button>
-        <button type="button" class="btn btn-sec btn-sm" onclick="window.open('https://semmatucurui.github.io/verifica/','_blank')">📷 Conferir QR Barreira</button>
-        <button type="button" class="btn btn-sec btn-sm" onclick="sincronizarTudo()">🔄 Atualizar Listas</button>
+        <button type="button" class="btn btn-sec btn-sm" onclick="abrirNovaNotificacaoAvulsa()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Nova Notificação"><title>Nova Notificação</title><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/></svg>Nova Notificação sem Protocolo</button>
+        <button type="button" class="btn btn-sec btn-sm" onclick="window.open('https://semmatucurui.github.io/verifica/','_blank')"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Conferir QR Barreira"><title>Conferir QR Barreira</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Conferir QR Barreira</button>
+        <button type="button" class="btn btn-sec btn-sm" onclick="sincronizarTudo()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Atualizar Listas"><title>Atualizar Listas</title><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Atualizar Listas</button>
       </div>
     </div>
   </section>
@@ -256,8 +331,8 @@ textarea{min-height:80px;resize:vertical}
     <div id="den-lista-box">
       <div class="card">
         <div class="row" style="margin-bottom:8px">
-          <h2 style="margin:0;flex:2">📥 Denúncias do Protocolo</h2>
-          <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="sincronizarTudo()">🔄 Atualizar</button>
+          <h2 style="margin:0;flex:2"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Denúncias do Protocolo"><title>Denúncias do Protocolo</title><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Denúncias do Protocolo</h2>
+          <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="sincronizarTudo()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Atualizar"><title>Atualizar</title><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Atualizar</button>
         </div>
         <p class="sub" style="margin-bottom:8px">Toque em uma denúncia para abrir a notificação linkada (ou enviar fotos se o dossiê já existir).</p>
         <input id="den-busca" type="text" placeholder="Buscar por protocolo, bairro, assunto..." oninput="renderDenuncias()">
@@ -268,8 +343,8 @@ textarea{min-height:80px;resize:vertical}
     <!-- FORMULÁRIO LINKADO: ABRIR NOTIFICAÇÃO / DOSSIÊ + LER PAPEL + FOTOS -->
     <div id="den-form-box" class="hidden">
       <div class="card">
-        <button type="button" class="btn btn-sec btn-sm" onclick="voltarDenuncias()">← Voltar</button>
-        <h2 id="nf-titulo" style="margin-top:10px">📝 Abrir Notificação / Dossiê</h2>
+        <button type="button" class="btn btn-sec btn-sm" onclick="voltarDenuncias()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Voltar"><title>Voltar</title><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Voltar</button>
+        <h2 id="nf-titulo" style="margin-top:10px"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Abrir Notificação"><title>Abrir Notificação</title><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/></svg>Abrir Notificação / Dossiê</h2>
         <div id="nf-proto-badge" class="gps-pill hidden" style="margin-bottom:10px"></div>
 
         <!-- PASSO 1: OPCIONAL LER PAPEL -->
@@ -278,11 +353,11 @@ textarea{min-height:80px;resize:vertical}
           <p class="sub" style="margin:0 0 8px">Preencheu a notificação em papel? Fotografe a folha que o sistema preenche os dados abaixo para você.</p>
           <div class="row">
             <label class="btn btn-pri btn-sm" style="margin:0;cursor:pointer">
-              📸 Fotografar Folha
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fotografar Folha"><title>Fotografar Folha</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Fotografar Folha
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="lerPapelPelaCamera(this.files[0])">
             </label>
             <label class="btn btn-sec btn-sm" style="margin:0;cursor:pointer">
-              🖼️ Escolher Foto
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Escolher Foto"><title>Escolher Foto</title><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Escolher Foto
               <input type="file" accept="image/*" class="hidden" onchange="lerPapelPelaCamera(this.files[0])">
             </label>
           </div>
@@ -314,13 +389,13 @@ textarea{min-height:80px;resize:vertical}
           <label class="lbl">Localização GPS</label>
           <div class="row">
             <input id="nf-gps" type="text" placeholder="Toque em Pegar GPS" style="flex:2">
-            <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="pegarGps('nf-gps')">📍 Pegar GPS</button>
+            <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="pegarGps('nf-gps')"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pegar GPS"><title>Pegar GPS</title><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Pegar GPS</button>
           </div>
           <label class="lbl">Enquadramento Legal</label>
           <input id="nf-enq" type="text" placeholder="Ex: Lei Municipal nº 13.532/2024">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
             <label class="lbl" style="margin:0">Resumo da Ocorrência</label>
-            <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('nf-resumo', this)">🎤 Falar Relato</button>
+            <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('nf-resumo', this)"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Falar Relato"><title>Falar Relato</title><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Falar Relato</button>
           </div>
           <textarea id="nf-resumo" style="margin-top:5px" placeholder="O que foi constatado no local..."></textarea>
         </div>
@@ -330,11 +405,11 @@ textarea{min-height:80px;resize:vertical}
           <span class="step-tag">PASSO 3 (OPCIONAL) — JÁ ANEXAR FOTOS DO TIMESTAMP</span>
           <div class="row" style="margin-top:4px">
             <label class="btn btn-pri btn-sm" style="margin:0;cursor:pointer">
-              🖼️ Fotos do Timestamp
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fotos do Timestamp"><title>Fotos do Timestamp</title><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Fotos do Timestamp
               <input type="file" accept="image/*" multiple class="hidden" onchange="addFotos(this.files, 'novo', false)">
             </label>
             <label class="btn btn-sec btn-sm" style="margin:0;cursor:pointer">
-              📸 Tirar Foto Agora
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tirar Foto Agora"><title>Tirar Foto Agora</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Tirar Foto Agora
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="addFotos(this.files, 'novo', true)">
             </label>
           </div>
@@ -342,14 +417,14 @@ textarea{min-height:80px;resize:vertical}
           <div id="novo-thumbs" class="thumbs"></div>
         </div>
 
-        <button id="btn-salvar-nf" type="button" class="btn btn-pri btn-full" style="margin-top:14px;padding:15px" onclick="salvarNotificacaoEEnviarFotos()">✅ Salvar Dossiê e Enviar Fotos</button>
+        <button id="btn-salvar-nf" type="button" class="btn btn-pri btn-full" style="margin-top:14px;padding:15px" onclick="salvarNotificacaoEEnviarFotos()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Salvar Dossiê"><title>Salvar Dossiê</title><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>Salvar Dossiê e Enviar Fotos</button>
       </div>
     </div>
     <!-- FORMULÁRIO RÁPIDO: VISTORIA PODA EM REDE ELÉTRICA (EQUATORIAL) -->
     <div id="den-poda-box" class="hidden">
       <div class="card">
-        <button type="button" class="btn btn-sec btn-sm" onclick="voltarDenuncias()">← Voltar às Denúncias</button>
-        <h2 id="poda-titulo" style="margin-top:10px">🌳 Vistoria Poda em Rede Elétrica</h2>
+        <button type="button" class="btn btn-sec btn-sm" onclick="voltarDenuncias()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Voltar às Denúncias"><title>Voltar às Denúncias</title><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Voltar às Denúncias</button>
+        <h2 id="poda-titulo" style="margin-top:10px"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Vistoria Poda"><title>Vistoria Poda</title><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>Vistoria Poda em Rede Elétrica</h2>
         <p id="poda-sub" class="sub"></p>
         <input id="poda-proto" type="hidden">
 
@@ -357,15 +432,15 @@ textarea{min-height:80px;resize:vertical}
           <span class="step-tag">PASSO 1 — RISCO E CONTA CONTRATO</span>
           <label class="lbl">Grau de Risco na Rede Elétrica</label>
           <select id="poda-risco">
-            <option value="EMERGÊNCIA (48H)">🔴 EMERGÊNCIA (48 horas — risco iminente)</option>
-            <option value="ALTO (15 DIAS)" selected>🟠 ALTO (15 dias — galhos tocando fiação)</option>
-            <option value="PREVENTIVA (30 DIAS)">🟡 PREVENTIVA (30 dias — aproximação)</option>
+            <option value="EMERGÊNCIA (48H)">EMERGÊNCIA (48 horas — risco iminente)</option>
+            <option value="ALTO (15 DIAS)" selected>ALTO (15 dias — galhos tocando fiação)</option>
+            <option value="PREVENTIVA (30 DIAS)">PREVENTIVA (30 dias — aproximação)</option>
           </select>
           <label class="lbl">Conta Contrato Equatorial (se tiver)</label>
           <input id="poda-conta" type="text" placeholder="Ex: 9000123456">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
             <label class="lbl" style="margin:0">Constatação da Vistoria</label>
-            <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('poda-obs', this)">🎤 Falar</button>
+            <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('poda-obs', this)"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Falar"><title>Falar</title><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Falar</button>
           </div>
           <textarea id="poda-obs" style="margin-top:5px" placeholder="Ex: Árvore de médio porte com galhos encostando na rede secundária..."></textarea>
         </div>
@@ -375,18 +450,18 @@ textarea{min-height:80px;resize:vertical}
           <p class="sub" style="margin:0 0 8px">Essas fotos vão direto para o Drive e o <strong>05 DAF</strong> puxa automaticamente no Ofício da Equatorial.</p>
           <div class="row">
             <label class="btn btn-pri btn-sm" style="margin:0;cursor:pointer">
-              🖼️ Fotos do Timestamp
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fotos do Timestamp"><title>Fotos do Timestamp</title><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Fotos do Timestamp
               <input type="file" accept="image/*" multiple class="hidden" onchange="addFotos(this.files, 'poda', false)">
             </label>
             <label class="btn btn-sec btn-sm" style="margin:0;cursor:pointer">
-              📸 Tirar Foto Agora
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tirar Foto Agora"><title>Tirar Foto Agora</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Tirar Foto Agora
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="addFotos(this.files, 'poda', true)">
             </label>
           </div>
           <div id="poda-thumbs" class="thumbs"></div>
         </div>
 
-        <button id="btn-salvar-poda" type="button" class="btn btn-pri btn-full" style="margin-top:14px;padding:15px" onclick="salvarVistoriaPodaCampo()">🌳 Enviar Vistoria para o DAF (Equatorial)</button>
+        <button id="btn-salvar-poda" type="button" class="btn btn-pri btn-full" style="margin-top:14px;padding:15px" onclick="salvarVistoriaPodaCampo()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Enviar Vistoria"><title>Enviar Vistoria</title><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>Enviar Vistoria para o DAF (Equatorial)</button>
       </div>
     </div>
   </section>
@@ -396,8 +471,8 @@ textarea{min-height:80px;resize:vertical}
     <div id="dos-lista-box">
       <div class="card">
         <div class="row" style="margin-bottom:8px">
-          <h2 style="margin:0;flex:2">📂 Dossiês Abertos (DFA)</h2>
-          <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="sincronizarTudo()">🔄 Atualizar</button>
+          <h2 style="margin:0;flex:2"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Dossiês Abertos"><title>Dossiês Abertos</title><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Dossiês Abertos (DFA)</h2>
+          <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="sincronizarTudo()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Atualizar"><title>Atualizar</title><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Atualizar</button>
         </div>
         <p class="sub" style="margin-bottom:8px">Toque no dossiê para enviar fotos do Timestamp ou atualizar a vistoria.</p>
         <input id="dos-busca" type="text" placeholder="Buscar por nome, nº notificação, bairro..." oninput="renderDossies()">
@@ -407,20 +482,20 @@ textarea{min-height:80px;resize:vertical}
 
     <div id="dos-det-box" class="hidden">
       <div class="card">
-        <button type="button" class="btn btn-sec btn-sm" onclick="fecharDossie()">← Voltar aos Dossiês</button>
+        <button type="button" class="btn btn-sec btn-sm" onclick="fecharDossie()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Voltar aos Dossiês"><title>Voltar aos Dossiês</title><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Voltar aos Dossiês</button>
         <h2 id="det-titulo" style="margin-top:10px">Dossiê</h2>
         <p id="det-sub" class="sub"></p>
-        <button type="button" class="btn btn-sec btn-sm" style="margin-bottom:8px" onclick="abrirRotaDossieAtual()">🗺️ Como Chegar (Google Maps)</button>
+        <button type="button" class="btn btn-sec btn-sm" style="margin-bottom:8px" onclick="abrirRotaDossieAtual()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Como Chegar"><title>Como Chegar</title><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>Como Chegar (Google Maps)</button>
 
         <div class="step-box">
           <span class="step-tag">PASSO 1 — ESCOLHA AS FOTOS</span>
           <div class="row" style="margin-top:4px">
             <label class="btn btn-pri" style="margin:0;cursor:pointer">
-              🖼️ Fotos do Timestamp
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fotos do Timestamp"><title>Fotos do Timestamp</title><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Fotos do Timestamp
               <input type="file" accept="image/*" multiple class="hidden" onchange="addFotos(this.files, 'dfa', false)">
             </label>
             <label class="btn btn-sec" style="margin:0;cursor:pointer">
-              📸 Tirar Foto Agora
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tirar Foto Agora"><title>Tirar Foto Agora</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Tirar Foto Agora
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="addFotos(this.files, 'dfa', true)">
             </label>
           </div>
@@ -436,12 +511,12 @@ textarea{min-height:80px;resize:vertical}
           <span class="step-tag">PASSO 2 — ENVIAR PARA O DOSSIÊ</span>
           <label class="lbl">Descrição rápida (opcional)</label>
           <input id="dfa-legenda" type="text" placeholder="Ex: Fachada do imóvel / Vistoria no local">
-          <button id="btn-enviar-dfa" type="button" class="btn btn-pri btn-full" style="margin-top:12px;padding:15px" onclick="enviarFotosDfa()">⬆️ Enviar Fotos Agora</button>
+          <button id="btn-enviar-dfa" type="button" class="btn btn-pri btn-full" style="margin-top:12px;padding:15px" onclick="enviarFotosDfa()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Enviar Fotos"><title>Enviar Fotos</title><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>Enviar Fotos Agora</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>📋 Atualizar Situação da Vistoria</h2>
+        <h2><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Atualizar Situação"><title>Atualizar Situação</title><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Atualizar Situação da Vistoria</h2>
         <label class="lbl">Situação atual</label>
         <select id="dfa-status-sel">
           <option value="EM ACOMPANHAMENTO">EM ACOMPANHAMENTO</option>
@@ -451,10 +526,10 @@ textarea{min-height:80px;resize:vertical}
         </select>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
           <label class="lbl" style="margin:0">O que foi constatado?</label>
-          <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('dfa-status-obs', this)">🎤 Falar</button>
+          <button type="button" class="btn btn-sec btn-sm" onclick="ditarTexto('dfa-status-obs', this)"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Falar"><title>Falar</title><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Falar</button>
         </div>
         <textarea id="dfa-status-obs" style="margin-top:5px" placeholder="Escreva ou fale um resumo curto..."></textarea>
-        <button id="btn-status-dfa" type="button" class="btn btn-sec btn-full" style="margin-top:10px" onclick="salvarStatusDfa()">💾 Salvar Situação</button>
+        <button id="btn-status-dfa" type="button" class="btn btn-sec btn-full" style="margin-top:10px" onclick="salvarStatusDfa()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Salvar Situação"><title>Salvar Situação</title><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Salvar Situação</button>
       </div>
     </div>
   </section>
@@ -464,11 +539,11 @@ textarea{min-height:80px;resize:vertical}
     <div id="guias-lista-box">
       <div class="card">
         <div class="row" style="margin-bottom:8px">
-          <h2 style="margin:0;flex:2">🐟 Guias de Pescado</h2>
-          <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="sincronizarTudo()">🔄 Atualizar</button>
+          <h2 style="margin:0;flex:2"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Guias de Pescado"><title>Guias de Pescado</title><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></svg>Guias de Pescado</h2>
+          <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="sincronizarTudo()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Atualizar"><title>Atualizar</title><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Atualizar</button>
         </div>
         <p class="sub" style="margin-bottom:8px">Depois de emitir a guia, toque nela aqui para anexar as fotos do Timestamp.</p>
-        <button type="button" class="btn btn-pri btn-full" style="margin-bottom:10px;padding:13px;" onclick="abrirOcrCadastrosGuiasPwa()">📸 Cadastrar Transportadores por Foto (OCR)</button>
+        <button type="button" class="btn btn-pri btn-full" style="margin-bottom:10px;padding:13px;" onclick="abrirOcrCadastrosGuiasPwa()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Cadastrar por Foto"><title>Cadastrar por Foto</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Cadastrar Transportadores por Foto (OCR)</button>
         <input id="guias-busca" type="text" placeholder="Buscar por nº da guia, emissor, motorista..." oninput="renderGuias()">
       </div>
       <div id="guias-list"></div>
@@ -476,17 +551,17 @@ textarea{min-height:80px;resize:vertical}
 
     <div id="guias-det-box" class="hidden">
       <div class="card">
-        <button type="button" class="btn btn-sec btn-sm" onclick="fecharGuia()">← Voltar às Guias</button>
+        <button type="button" class="btn btn-sec btn-sm" onclick="fecharGuia()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Voltar às Guias"><title>Voltar às Guias</title><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Voltar às Guias</button>
         <h2 id="gdet-titulo" style="margin-top:10px">Guia</h2>
         <p id="gdet-sub" class="sub"></p>
 
         <div class="step-box">
           <span class="step-tag">PASSO 1 — O QUE É A FOTO?</span>
           <div class="tipo-grid">
-            <button type="button" class="tipo-btn sel" data-tipo="CARGA" onclick="selecionarTipoGuia(this)">🐟 Carga / Caixas</button>
-            <button type="button" class="tipo-btn" data-tipo="MOTORISTA" onclick="selecionarTipoGuia(this)">🪪 Doc. Motorista</button>
-            <button type="button" class="tipo-btn" data-tipo="DANFE" onclick="selecionarTipoGuia(this)">🧾 Nota / DANFE</button>
-            <button type="button" class="tipo-btn" data-tipo="VISTORIA" onclick="selecionarTipoGuia(this)">📸 Vistoria Porto</button>
+            <button type="button" class="tipo-btn sel" data-tipo="CARGA" onclick="selecionarTipoGuia(this)"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Carga e Caixas"><title>Carga e Caixas</title><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></svg>Carga / Caixas</button>
+            <button type="button" class="tipo-btn" data-tipo="MOTORISTA" onclick="selecionarTipoGuia(this)"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Documento do Motorista"><title>Documento do Motorista</title><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>Doc. Motorista</button>
+            <button type="button" class="tipo-btn" data-tipo="DANFE" onclick="selecionarTipoGuia(this)"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Nota ou DANFE"><title>Nota ou DANFE</title><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>Nota / DANFE</button>
+            <button type="button" class="tipo-btn" data-tipo="VISTORIA" onclick="selecionarTipoGuia(this)"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Vistoria Porto"><title>Vistoria Porto</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Vistoria Porto</button>
           </div>
         </div>
 
@@ -494,11 +569,11 @@ textarea{min-height:80px;resize:vertical}
           <span class="step-tag">PASSO 2 — ESCOLHA AS FOTOS</span>
           <div class="row" style="margin-top:4px">
             <label class="btn btn-pri" style="margin:0;cursor:pointer">
-              🖼️ Fotos do Timestamp
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fotos do Timestamp"><title>Fotos do Timestamp</title><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Fotos do Timestamp
               <input type="file" accept="image/*" multiple class="hidden" onchange="addFotos(this.files, 'guia', false)">
             </label>
             <label class="btn btn-sec" style="margin:0;cursor:pointer">
-              📸 Tirar Foto Agora
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tirar Foto Agora"><title>Tirar Foto Agora</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Tirar Foto Agora
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="addFotos(this.files, 'guia', true)">
             </label>
           </div>
@@ -509,8 +584,8 @@ textarea{min-height:80px;resize:vertical}
           <span class="step-tag">PASSO 3 — SALVAR NA PASTA DA GUIA</span>
           <label class="lbl">Observação (opcional)</label>
           <input id="guia-obs" type="text" placeholder="Ex: Conferido no Porto de Tucuruí">
-          <button id="btn-enviar-guia" type="button" class="btn btn-pri btn-full" style="margin-top:12px;padding:15px" onclick="enviarFotosGuia()">⬆️ Enviar Fotos para a Guia</button>
-          <button type="button" class="btn btn-sec btn-full btn-sm" style="margin-top:8px" onclick="abrirQrGuia()">🔍 Conferir QR Code desta Guia</button>
+          <button id="btn-enviar-guia" type="button" class="btn btn-pri btn-full" style="margin-top:12px;padding:15px" onclick="enviarFotosGuia()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Enviar Fotos"><title>Enviar Fotos</title><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>Enviar Fotos para a Guia</button>
+          <button type="button" class="btn btn-sec btn-full btn-sm" style="margin-top:8px" onclick="abrirQrGuia()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Conferir QR Code"><title>Conferir QR Code</title><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Conferir QR Code desta Guia</button>
         </div>
       </div>
     </div>
@@ -518,17 +593,17 @@ textarea{min-height:80px;resize:vertical}
     <!-- SUBTELA OCR: CADASTRO EM LOTE DE TRANSPORTADORES / EMISSORES / DESTINATÁRIOS -->
     <div id="guias-ocr-box" class="hidden">
       <div class="card">
-        <button type="button" class="btn btn-sec btn-sm" onclick="fecharOcrCadastrosGuiasPwa()">← Voltar às Guias</button>
-        <h2 style="margin-top:10px">📸 Leitor OCR de Pilha (Transportadores)</h2>
+        <button type="button" class="btn btn-sec btn-sm" onclick="fecharOcrCadastrosGuiasPwa()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Voltar às Guias"><title>Voltar às Guias</title><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Voltar às Guias</button>
+        <h2 style="margin-top:10px"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Leitor OCR"><title>Leitor OCR</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Leitor OCR de Pilha (Transportadores)</h2>
         <p class="sub" style="margin-bottom:10px">Fotografe CNH, RG, CRLV, Guias 2026 ou DANFEs (uma por vez ou várias da galeria). O Gemini extrai os dados e evita duplicados por CPF/CNPJ.</p>
 
         <div class="step-box">
           <span class="step-tag">PASSO 1 — O QUE EXTRAIR DAS FOTOS?</span>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;margin-top:4px;">
-            <label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" id="pwaOcrMot" checked style="width:18px;height:18px;"> 🪪 Motoristas / Transportadores (principal)</label>
-            <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="pwaOcrEmi" checked style="width:18px;height:18px;"> 🐟 Emissores (Guia / DANFE)</label>
-            <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="pwaOcrDes" style="width:18px;height:18px;"> 📦 Destinatários (Guia / DANFE)</label>
-            <label style="display:flex;align-items:center;gap:8px;color:#0f766e;"><input type="checkbox" id="pwaOcrDrive" checked style="width:18px;height:18px;"> 💾 Salvar foto da CNH/RG no Drive</label>
+            <label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" id="pwaOcrMot" checked style="width:18px;height:18px;"> <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Motoristas"><title>Motoristas</title><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>Motoristas / Transportadores (principal)</label>
+            <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="pwaOcrEmi" checked style="width:18px;height:18px;"> <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Emissores"><title>Emissores</title><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></svg>Emissores (Guia / DANFE)</label>
+            <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="pwaOcrDes" style="width:18px;height:18px;"> <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Destinatários"><title>Destinatários</title><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Destinatários (Guia / DANFE)</label>
+            <label style="display:flex;align-items:center;gap:8px;color:#0f766e;"><input type="checkbox" id="pwaOcrDrive" checked style="width:18px;height:18px;"> <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Salvar no Drive"><title>Salvar no Drive</title><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Salvar foto da CNH/RG no Drive</label>
           </div>
         </div>
 
@@ -536,16 +611,16 @@ textarea{min-height:80px;resize:vertical}
           <span class="step-tag">PASSO 2 — FOTOGRAFAR OU ESCOLHER EM LOTE</span>
           <div class="row" style="margin-top:4px">
             <label class="btn btn-pri" style="margin:0;cursor:pointer;text-align:center;">
-              📸 Tirar Foto Agora
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tirar Foto Agora"><title>Tirar Foto Agora</title><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Tirar Foto Agora
               <input type="file" id="pwaOcrCam" accept="image/*" capture="environment" class="hidden" onchange="lerFotosOcrGuiasPwa(this)">
             </label>
             <label class="btn btn-blue" style="margin:0;cursor:pointer;text-align:center;">
-              🖼️ Galeria (Lote)
+              <svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Galeria em Lote"><title>Galeria em Lote</title><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Galeria (Lote)
               <input type="file" id="pwaOcrGal" accept="image/*" multiple class="hidden" onchange="lerFotosOcrGuiasPwa(this)">
             </label>
           </div>
           <div id="pwaOcrStatus" class="sub" style="margin-top:10px;font-weight:700;color:#0f766e;"></div>
-          <button type="button" id="btnPwaOcrRetry" class="btn btn-sec btn-full btn-sm hidden" style="margin-top:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" onclick="reprocessarFalhasOcrPwa()">🔁 Reprocessar fotos com falha</button>
+          <button type="button" id="btnPwaOcrRetry" class="btn btn-sec btn-full btn-sm hidden" style="margin-top:8px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" onclick="reprocessarFalhasOcrPwa()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Reprocessar Falhas"><title>Reprocessar Falhas</title><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Reprocessar fotos com falha</button>
           <div id="pwaOcrProgWrap" class="hidden" style="margin-top:6px;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
             <div id="pwaOcrProgBar" style="height:100%;width:0%;background:#0f766e;transition:width .25s;"></div>
           </div>
@@ -554,7 +629,7 @@ textarea{min-height:80px;resize:vertical}
         <div id="pwaOcrRevWrap" class="step-box hidden">
           <span class="step-tag">PASSO 3 — CONFERIR E SALVAR (<span id="pwaOcrCnt">0</span>)</span>
           <div id="pwaOcrCards" style="display:flex;flex-direction:column;gap:10px;margin-top:8px;"></div>
-          <button type="button" id="btnPwaOcrSalvar" class="btn btn-pri btn-full" style="margin-top:12px;padding:15px;" onclick="salvarLoteOcrGuiasPwa()">💾 Salvar Todos no 03 DFA GUIAS</button>
+          <button type="button" id="btnPwaOcrSalvar" class="btn btn-pri btn-full" style="margin-top:12px;padding:15px;" onclick="salvarLoteOcrGuiasPwa()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Salvar Todos"><title>Salvar Todos</title><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Salvar Todos no 03 DFA GUIAS</button>
           <button type="button" class="btn btn-sec btn-full btn-sm" style="margin-top:8px;" onclick="limparOcrGuiasPwa()">Limpar Fila</button>
         </div>
       </div>
@@ -564,18 +639,18 @@ textarea{min-height:80px;resize:vertical}
   <!-- ========== TELA 5: PENDENTES SEM INTERNET & CONTA ========== -->
   <section id="tab-pendentes" class="hidden">
     <div class="card">
-      <h2>☁️ Fotos Aguardando Internet</h2>
+      <h2><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fotos Aguardando Internet"><title>Fotos Aguardando Internet</title><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Fotos Aguardando Internet</h2>
       <p class="sub">Quando você estiver sem sinal no lago ou na zona rural, as fotos ficam salvas aqui no celular. Assim que voltar a internet, toque no botão verde abaixo.</p>
-      <button id="btn-sync-off" type="button" class="btn btn-pri btn-full" onclick="sincronizarFilaOffline()">☁️ Enviar Todas as Fotos Pendentes</button>
+      <button id="btn-sync-off" type="button" class="btn btn-pri btn-full" onclick="sincronizarFilaOffline()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Enviar Pendentes"><title>Enviar Pendentes</title><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Enviar Todas as Fotos Pendentes</button>
       <div id="offline-list" style="margin-top:12px"></div>
     </div>
 
     <div class="card">
-      <h2>👤 Minha Conta</h2>
+      <h2><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Minha Conta"><title>Minha Conta</title><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Minha Conta</h2>
       <p id="perfil-info" class="sub"></p>
       <div class="row">
-        <button type="button" class="btn btn-sec" onclick="abrirPortalCompleto()">🖥️ Portal Completo</button>
-        <button type="button" class="btn btn-err" onclick="sairApp()">🚪 Sair</button>
+        <button type="button" class="btn btn-sec" onclick="abrirPortalCompleto()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Portal Completo"><title>Portal Completo</title><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>Portal Completo</button>
+        <button type="button" class="btn btn-err" onclick="sairApp()"><svg class="semma-ic" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sair"><title>Sair</title><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>Sair</button>
       </div>
     </div>
   </section>
@@ -584,10 +659,10 @@ textarea{min-height:80px;resize:vertical}
 
 <!-- BARRA INFERIOR SIMPLES -->
 <nav id="bnav" class="bnav hidden">
-  <button type="button" data-nav="inicio" class="active" onclick="irPara('inicio')"><span class="ico">🏠</span><span>Início</span></button>
-  <button type="button" data-nav="denuncias" onclick="irPara('denuncias')"><span class="ico">📥</span><span>Denúncias</span></button>
-  <button type="button" data-nav="guias" onclick="irPara('guias')"><span class="ico">🐟</span><span>Guias</span></button>
-  <button type="button" data-nav="pendentes" onclick="irPara('pendentes')"><span class="ico">☁️</span><span>Pendentes</span><span id="off-badge" class="cnt hidden">0</span></button>
+  <button type="button" data-nav="inicio" class="active" onclick="irPara('inicio')"><span class="ico"><svg class="semma-ic semma-ic-only" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Início"><title>Início</title><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Início</span></button>
+  <button type="button" data-nav="denuncias" onclick="irPara('denuncias')"><span class="ico"><svg class="semma-ic semma-ic-only" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Denúncias"><title>Denúncias</title><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><span>Denúncias</span></button>
+  <button type="button" data-nav="guias" onclick="irPara('guias')"><span class="ico"><svg class="semma-ic semma-ic-only" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Guias"><title>Guias</title><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></svg></span><span>Guias</span></button>
+  <button type="button" data-nav="pendentes" onclick="irPara('pendentes')"><span class="ico"><svg class="semma-ic semma-ic-only" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pendentes"><title>Pendentes</title><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><span>Pendentes</span><span id="off-badge" class="cnt hidden">0</span></button>
 </nav>
 
 <div id="toast" class="toast"></div>
@@ -693,7 +768,7 @@ async function salvarCacheIdb_(chave, valor) {
     });
   } catch (e) {
     if (e && (e.name === 'QuotaExceededError' || String(e).indexOf('Quota') !== -1)) {
-      toast('⚠️ Memória do aparelho quase cheia! Sincronize as pendências para liberar espaço.');
+      toast('Atenção: memória do aparelho quase cheia! Sincronize as pendências para liberar espaço.');
     } else {
       console.warn('[SEMMA CAMPO] Falha ao salvar cache IndexedDB (' + chave + '):', e);
     }
@@ -889,7 +964,7 @@ document.getElementById('form-login').addEventListener('submit', async e => {
   } catch (err) {
     toast('Sem conexão com o Portal. Verifique a internet.');
   } finally {
-    btn.disabled = false; btn.textContent = '🔐 Entrar';
+    btn.disabled = false; btn.innerHTML = window.semmaIcon('lock', 'Entrar') + 'Entrar';
   }
 });
 
@@ -1002,7 +1077,7 @@ function renderDenuncias() {
   el.innerHTML = list.map(x => {
     const temDos = Boolean(x.dossieVinculado);
     const isPoda = /PODA|REDE EL|EQUATORIAL|ÁRVORE|ARVORE/i.test((x.assunto || '') + ' ' + (x.descricao || ''));
-    const btnTxt = temDos ? ('📂 Dossiê ' + esc(x.dossieVinculado)) : '📝 Abrir Notificação';
+    const btnTxt = temDos ? (window.semmaIcon('folder-open', 'Dossiê') + 'Dossiê ' + esc(x.dossieVinculado)) : (window.semmaIcon('file-edit', 'Abrir Notificação') + 'Abrir Notificação');
     const cls = temDos ? 'b-ok' : (x.prioridade === 'ALTA' || x.prioridade === 'URGENTE' ? 'b-err' : 'b-warn');
     const endFull = [x.endereco, x.bairro, 'Tucuruí - PA'].filter(Boolean).join(', ');
     return `<div class="item-card" style="cursor:default">
@@ -1016,8 +1091,8 @@ function renderDenuncias() {
       </div>
       <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" class="btn ${temDos ? 'btn-pri' : 'btn-sec'} btn-sm" onclick="clicarDenuncia('${esc(x.numero)}')">${btnTxt}</button>
-        ${isPoda ? `<button type="button" class="btn btn-pri btn-sm" onclick="abrirPodaEquatorial('${esc(x.numero)}')">🌳 Vistoria Equatorial</button>` : ''}
-        ${x.endereco ? `<button type="button" class="btn btn-sec btn-sm" onclick="abrirMaps('${esc(endFull)}')">🗺️ Rota</button>` : ''}
+        ${isPoda ? `<button type="button" class="btn btn-pri btn-sm" onclick="abrirPodaEquatorial('${esc(x.numero)}')">${window.semmaIcon('trees', 'Vistoria Equatorial')}Vistoria Equatorial</button>` : ''}
+        ${x.endereco ? `<button type="button" class="btn btn-sec btn-sm" onclick="abrirMaps('${esc(endFull)}')">${window.semmaIcon('map', 'Rota')}Rota</button>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -1033,9 +1108,9 @@ function clicarDenuncia(numProto) {
   }
   document.getElementById('den-lista-box').classList.add('hidden');
   document.getElementById('den-form-box').classList.remove('hidden');
-  document.getElementById('nf-titulo').textContent = '📝 Notificação Linkada ao Protocolo ' + item.numero;
+  document.getElementById('nf-titulo').innerHTML = window.semmaIcon('file-edit', 'Notificação') + 'Notificação Linkada ao Protocolo ' + esc(item.numero);
   const b = document.getElementById('nf-proto-badge');
-  b.textContent = '🔗 Linkado ao Protocolo ' + item.numero + ' (' + (item.assunto || 'Denúncia') + ')';
+  b.innerHTML = window.semmaIcon('link', 'Protocolo vinculado') + 'Linkado ao Protocolo ' + esc(item.numero) + ' (' + esc(item.assunto || 'Denúncia') + ')';
   b.classList.remove('hidden');
 
   document.getElementById('nf-proto').value = item.numero;
@@ -1063,7 +1138,7 @@ function abrirNovaNotificacaoAvulsa() {
   irPara('denuncias');
   document.getElementById('den-lista-box').classList.add('hidden');
   document.getElementById('den-form-box').classList.remove('hidden');
-  document.getElementById('nf-titulo').textContent = '📝 Nova Notificação de Campo';
+  document.getElementById('nf-titulo').innerHTML = window.semmaIcon('file-edit', 'Nova Notificação') + 'Nova Notificação de Campo';
   document.getElementById('nf-proto-badge').classList.add('hidden');
   ['nf-proto','nf-num','nf-nome','nf-cpf','nf-tel','nf-end','nf-bairro','nf-gps','nf-resumo'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('nf-data').value = hojeIsoStr();
@@ -1114,12 +1189,12 @@ async function lerPapelPelaCamera(file) {
   if (!file) return;
   if (!navigator.onLine) { toast('Precisa de internet para ler o papel automaticamente.'); return; }
   const msg = document.getElementById('ocr-msg');
-  msg.textContent = '⏳ Lendo a Notificação v4 (2027)... aguarde alguns segundos.';
+  msg.innerHTML = window.semmaIcon('loader', 'Lendo') + 'Lendo a Notificação v4 (2027)... aguarde alguns segundos.';
   try {
     const proc = await processarImagem(file, false, '');
     const b64 = proc.dataUrl.split('base64,')[1];
     const res = await rpcDfa('lerNotificacaoPapelIA', [b64, 'image/jpeg', proc.name]);
-    if (!res || !res.ok || !res.dados) { msg.textContent = '❌ Não consegui ler a folha. Tente uma foto mais nítida.'; return; }
+    if (!res || !res.ok || !res.dados) { msg.innerHTML = window.semmaIcon('alert-circle', 'Erro') + 'Não consegui ler a folha. Tente uma foto mais nítida.'; return; }
     const d = res.dados;
     if (d.numNotificacao || d.numeroNotificacao) document.getElementById('nf-num').value = d.numNotificacao || d.numeroNotificacao;
     if (d.dataCiencia && /^\d{4}-\d{2}-\d{2}$/.test(d.dataCiencia)) document.getElementById('nf-data').value = d.dataCiencia;
@@ -1165,17 +1240,17 @@ async function lerPapelPelaCamera(file) {
     });
     renderThumbs('novo');
 
-    msg.textContent = '✅ Notificação v4 lida por completo e a foto da 1ª via já foi anexada abaixo!';
+    msg.innerHTML = window.semmaIcon('check-circle', 'Concluído') + 'Notificação v4 lida por completo e a foto da 1ª via já foi anexada abaixo!';
     toast('Notificação lida e 1ª via anexada!');
   } catch (e) {
-    msg.textContent = '❌ Erro ao ler folha: ' + e.message;
+    msg.innerHTML = window.semmaIcon('alert-circle', 'Erro') + 'Erro ao ler folha: ' + esc(e.message);
   }
 }
 
 async function pegarGps(id) {
   toast('Buscando sua localização...');
   const g = await obterGpsRapido();
-  if (g) { document.getElementById(id).value = g; toast('📍 GPS preenchido!'); }
+  if (g) { document.getElementById(id).value = g; toast('GPS preenchido!'); }
   else toast('Ative a localização do celular e tente novamente.');
 }
 
@@ -1223,13 +1298,13 @@ async function salvarNotificacaoEEnviarFotos() {
       }
       FOTOS_NOVO = [];
     }
-    toast('✅ Dossiê ' + idDos + ' salvo' + (fotosOk ? (' com ' + fotosOk + ' foto(s)!') : '!'));
+    toast('Dossiê ' + idDos + ' salvo' + (fotosOk ? (' com ' + fotosOk + ' foto(s)!') : '!'));
     await sincronizarTudo();
     irPara('inicio');
   } catch (e) {
     toast('Erro ao salvar: ' + e.message);
   } finally {
-    btn.disabled = false; btn.textContent = '✅ Salvar Dossiê e Enviar Fotos';
+    btn.disabled = false; btn.innerHTML = window.semmaIcon('check-circle', 'Salvar Dossiê') + 'Salvar Dossiê e Enviar Fotos';
   }
 }
 
@@ -1296,11 +1371,11 @@ async function addFotos(fileList, destino, isCam) {
 function renderThumbs(destino) {
   const arr = destino === 'dfa' ? FOTOS_DFA : (destino === 'novo' ? FOTOS_NOVO : (destino === 'poda' ? FOTOS_PODA : FOTOS_GUIA));
   const elId = destino === 'dfa' ? 'dfa-thumbs' : (destino === 'novo' ? 'novo-thumbs' : (destino === 'poda' ? 'poda-thumbs' : 'guia-thumbs'));
-  document.getElementById(elId).innerHTML = arr.map((f, i) => `<div class="thumb"><img src="${f.dataUrl}" alt=""><button type="button" onclick="rmThumb('${destino}',${i})">✕</button></div>`).join('');
+  document.getElementById(elId).innerHTML = arr.map((f, i) => `<div class="thumb"><img src="${f.dataUrl}" alt=""><button type="button" title="Remover foto" onclick="rmThumb('${destino}',${i})">${window.semmaIcon('x', 'Remover foto', true)}</button></div>`).join('');
   if (destino === 'dfa' || destino === 'novo') {
     const pill = document.getElementById(destino === 'dfa' ? 'dfa-gps-pill' : 'novo-gps-pill');
     const comGps = arr.find(f => f.gps);
-    if (comGps) { pill.textContent = '📍 GPS lido automaticamente da foto: ' + comGps.gps; pill.classList.remove('hidden'); }
+    if (comGps) { pill.innerHTML = window.semmaIcon('map-pin', 'GPS') + 'GPS lido automaticamente da foto: ' + esc(comGps.gps); pill.classList.remove('hidden'); }
     else pill.classList.add('hidden');
   }
 }
@@ -1329,15 +1404,15 @@ function ditarTexto(inputId, btnEl) {
   const rec = new SR();
   rec.lang = 'pt-BR';
   rec.interimResults = false;
-  const txtOrig = btnEl ? btnEl.textContent : '';
-  if (btnEl) { btnEl.textContent = '🔴 Ouvindo...'; btnEl.disabled = true; }
+  const txtOrig = btnEl ? btnEl.innerHTML : '';
+  if (btnEl) { btnEl.innerHTML = window.semmaIcon('mic', 'Ouvindo') + 'Ouvindo...'; btnEl.disabled = true; }
   rec.onresult = ev => {
     const falado = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '';
     const el = document.getElementById(inputId);
     if (el && falado) el.value = el.value ? (el.value.trim() + ' ' + falado) : falado;
   };
   rec.onerror = () => toast('Não foi possível ouvir. Verifique a permissão do microfone.');
-  rec.onend = () => { if (btnEl) { btnEl.textContent = txtOrig; btnEl.disabled = false; } };
+  rec.onend = () => { if (btnEl) { btnEl.innerHTML = txtOrig; btnEl.disabled = false; } };
   rec.start();
 }
 
@@ -1348,7 +1423,7 @@ function abrirPodaEquatorial(numProto) {
   document.getElementById('den-form-box').classList.add('hidden');
   document.getElementById('den-poda-box').classList.remove('hidden');
   document.getElementById('poda-proto').value = item.numero;
-  document.getElementById('poda-titulo').textContent = '🌳 Vistoria Poda Equatorial — Prot. ' + item.numero;
+  document.getElementById('poda-titulo').innerHTML = window.semmaIcon('trees', 'Vistoria Poda') + 'Vistoria Poda Equatorial — Prot. ' + esc(item.numero);
   document.getElementById('poda-sub').textContent = (item.solicitante || '') + (item.endereco ? ' • ' + item.endereco : '') + (item.bairro ? ' – ' + item.bairro : '');
   document.getElementById('poda-conta').value = '';
   document.getElementById('poda-obs').value = item.descricao || '';
@@ -1375,13 +1450,13 @@ async function salvarVistoriaPodaCampo() {
     }]);
     if (!res || !res.ok) { toast((res && res.erro) || 'Não foi possível enviar a vistoria.'); return; }
     FOTOS_PODA = [];
-    toast('✅ Vistoria enviada ao DAF! As fotos já estão prontas para o Ofício da Equatorial.');
+    toast('Vistoria enviada ao DAF! As fotos já estão prontas para o Ofício da Equatorial.');
     await sincronizarTudo();
     irPara('inicio');
   } catch (e) {
     toast('Erro ao enviar vistoria: ' + e.message);
   } finally {
-    btn.disabled = false; btn.textContent = '🌳 Enviar Vistoria para o DAF (Equatorial)';
+    btn.disabled = false; btn.innerHTML = window.semmaIcon('trees', 'Enviar Vistoria') + 'Enviar Vistoria para o DAF (Equatorial)';
   }
 }
 
@@ -1404,9 +1479,9 @@ async function enviarFotosDfa() {
     off++;
   }
   FOTOS_DFA = []; renderThumbs('dfa');
-  btn.disabled = false; btn.textContent = '⬆️ Enviar Fotos Agora';
-  if (ok && !off) toast('✅ ' + ok + ' foto(s) salva(s) no Dossiê!');
-  else toast('☁️ ' + off + ' foto(s) guardada(s) em Pendentes (sem sinal).');
+  btn.disabled = false; btn.innerHTML = window.semmaIcon('upload', 'Enviar Fotos') + 'Enviar Fotos Agora';
+  if (ok && !off) toast(ok + ' foto(s) salva(s) no Dossiê!');
+  else toast(off + ' foto(s) guardada(s) em Pendentes (sem sinal).');
 }
 
 async function salvarStatusDfa() {
@@ -1418,7 +1493,7 @@ async function salvarStatusDfa() {
     await rpcDfa('atualizarStatusDossie', [DOSSIE_SEL.idDossie, st, obs, (SESS.user && SESS.user.nome) || 'Fiscal']);
     DOSSIE_SEL.statusDossie = st;
     document.getElementById('dfa-status-obs').value = '';
-    toast('✅ Situação atualizada!');
+    toast('Situação atualizada!');
   } catch (e) { toast('Erro: ' + e.message); }
   finally { btn.disabled = false; }
 }
@@ -1487,9 +1562,9 @@ async function enviarFotosGuia() {
     off++;
   }
   FOTOS_GUIA = []; renderThumbs('guia');
-  btn.disabled = false; btn.textContent = '⬆️ Enviar Fotos para a Guia';
-  if (ok && !off) toast('✅ ' + ok + ' foto(s) salva(s) na pasta da Guia ' + num + '!');
-  else toast('☁️ ' + off + ' foto(s) guardada(s) em Pendentes (sem sinal).');
+  btn.disabled = false; btn.innerHTML = window.semmaIcon('upload', 'Enviar Fotos') + 'Enviar Fotos para a Guia';
+  if (ok && !off) toast(ok + ' foto(s) salva(s) na pasta da Guia ' + num + '!');
+  else toast(off + ' foto(s) guardada(s) em Pendentes (sem sinal).');
 }
 
 function abrirQrGuia() {
@@ -1509,7 +1584,7 @@ function renderOfflineList(itens) {
       <div class="item-title" style="font-size:13.5px">${esc(it.rotulo)}</div>
       <div class="item-meta">${esc(it.criadoEm)}</div>
     </div>
-    <button type="button" class="btn btn-sec btn-sm" onclick="removerItemOffline(${it.id})">🗑️</button>
+    <button type="button" class="btn btn-sec btn-sm" title="Remover item pendente" onclick="removerItemOffline(${it.id})">${window.semmaIcon('trash-2', 'Remover item', true)}</button>
   </div>`).join('');
 }
 
@@ -1528,7 +1603,7 @@ async function sincronizarFilaOffline() {
       ok++;
     } catch (e) { falhas++; }
   }
-  btn.disabled = false; btn.textContent = '☁️ Enviar Todas as Fotos Pendentes';
+  btn.disabled = false; btn.innerHTML = window.semmaIcon('cloud', 'Enviar Pendentes') + 'Enviar Todas as Fotos Pendentes';
   toast(ok + ' foto(s) enviada(s)' + (falhas ? (', ' + falhas + ' ainda pendente(s)') : '!'));
 }
 
@@ -1709,7 +1784,7 @@ async function processarLoteOcrPwa_(listaArqs) {
   const novasFalhas = [];
 
   for (let i = 0; i < listaArqs.length; i++) {
-    stEl.textContent = '⏳ Lendo foto ' + (i + 1) + ' de ' + listaArqs.length + '...';
+    stEl.innerHTML = window.semmaIcon('loader', 'Lendo foto') + 'Lendo foto ' + (i + 1) + ' de ' + listaArqs.length + '...';
     pbEl.style.width = Math.round(((i + 0.3) / listaArqs.length) * 100) + '%';
     if (i > 0) await new Promise(r => setTimeout(r, 600));
     try {
@@ -1717,7 +1792,7 @@ async function processarLoteOcrPwa_(listaArqs) {
       const res = await rpcGuias('lerDocumentoCadastroGuiasIA', [arq.base64, arq.mimeType, arq.nome]);
       if (!res || !res.ok) {
         novasFalhas.push(arq);
-        toast('⚠️ Foto ' + (i + 1) + ': ' + ((res && res.erro) || 'não foi possível ler'));
+        toast('Atenção — Foto ' + (i + 1) + ': ' + ((res && res.erro) || 'não foi possível ler'));
       } else {
         const ehDocMot = (res.tipoDocumento === 'CNH_RG' || res.tipoDocumento === 'MISTO');
         if (pegarMot && res.motorista && (res.motorista.nome || res.motorista.cpf)) {
@@ -1752,7 +1827,7 @@ async function processarLoteOcrPwa_(listaArqs) {
       }
     } catch (err) {
       novasFalhas.push(listaArqs[i]);
-      toast('⚠️ Erro na foto ' + (i + 1) + ': ' + (err.message || err));
+      toast('Erro na foto ' + (i + 1) + ': ' + (err.message || err));
     }
     pbEl.style.width = Math.round(((i + 1) / listaArqs.length) * 100) + '%';
   }
@@ -1760,11 +1835,11 @@ async function processarLoteOcrPwa_(listaArqs) {
   PWA_OCR_FALHAS = novasFalhas;
   if (novasFalhas.length) {
     btnRetry.classList.remove('hidden');
-    btnRetry.textContent = '🔁 Reprocessar ' + novasFalhas.length + ' foto(s) com falha';
+    btnRetry.innerHTML = window.semmaIcon('refresh-cw', 'Reprocessar Falhas') + 'Reprocessar ' + novasFalhas.length + ' foto(s) com falha';
   } else {
     btnRetry.classList.add('hidden');
   }
-  stEl.textContent = '✅ Leitura concluída (' + listaArqs.length + ' foto(s)' + (novasFalhas.length ? ', ' + novasFalhas.length + ' falha(s)' : '') + ').';
+  stEl.innerHTML = window.semmaIcon('check-circle', 'Concluído') + 'Leitura concluída (' + listaArqs.length + ' foto(s)' + (novasFalhas.length ? ', ' + novasFalhas.length + ' falha(s)' : '') + ').';
   setTimeout(() => pwEl.classList.add('hidden'), 1200);
 }
 
@@ -1800,23 +1875,23 @@ function renderCardsOcrPwa_() {
   wrap.classList.remove('hidden');
   cnt.textContent = String(PWA_OCR_FILA.length);
   box.innerHTML = PWA_OCR_FILA.map((it, i) => {
-    let tit = it.tipo === 'MOTORISTA' ? ('🪪 Motorista' + (it.arquivoCnh ? ' 📎 CNH' : '')) : (it.tipo === 'EMISSOR' ? '🐟 Emissor' : '📦 Destinatário');
-    if (it.mesclados > 1) tit += ' • 🔗 ' + it.mesclados + ' fotos';
+    let tit = it.tipo === 'MOTORISTA' ? (window.semmaIcon('id-card', 'Motorista') + 'Motorista' + (it.arquivoCnh ? ' ' + window.semmaIcon('paperclip', 'CNH anexada') + 'CNH' : '')) : (it.tipo === 'EMISSOR' ? (window.semmaIcon('fish', 'Emissor') + 'Emissor') : (window.semmaIcon('package', 'Destinatário') + 'Destinatário'));
+    if (it.mesclados > 1) tit += ' • ' + window.semmaIcon('link', 'Mesclado') + it.mesclados + ' fotos';
     const lbl1 = it.tipo === 'MOTORISTA' ? 'CNH / Arrais' : 'Endereço';
     const lbl2 = it.tipo === 'MOTORISTA' ? 'Placa / Embarcação' : 'Município';
     let pendBadge = '';
     if (it.tipo === 'MOTORISTA') {
       const pend = calcularPendenciasPwaMot_(it);
       pendBadge = pend.length
-        ? `<div style="margin-bottom:6px;padding:4px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;">⚠️ Pendências: falta ${esc(pend.join(', '))}</div>`
-        : `<div style="margin-bottom:6px;padding:4px 8px;border-radius:6px;background:#d1fae5;color:#065f46;font-size:11.5px;font-weight:700;">✅ Cadastro completo</div>`;
+        ? `<div style="margin-bottom:6px;padding:4px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;">${window.semmaIcon('alert-triangle', 'Pendências')}Pendências: falta ${esc(pend.join(', '))}</div>`
+        : `<div style="margin-bottom:6px;padding:4px 8px;border-radius:6px;background:#d1fae5;color:#065f46;font-size:11.5px;font-weight:700;">${window.semmaIcon('check-circle', 'Completo')}Cadastro completo</div>`;
     }
     return `<div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;">
           <input type="checkbox" ${it.marcado ? 'checked' : ''} onchange="PWA_OCR_FILA[${i}].marcado=this.checked;salvarFilaOcrLocalPwa_()" style="width:17px;height:17px;"> ${tit}
         </label>
-        <button type="button" class="btn btn-sec btn-sm" style="padding:3px 8px;" onclick="PWA_OCR_FILA.splice(${i},1);salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()">✕</button>
+        <button type="button" class="btn btn-sec btn-sm" style="padding:3px 8px;" title="Remover registro" onclick="PWA_OCR_FILA.splice(${i},1);salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()">${window.semmaIcon('x', 'Remover registro', true)}</button>
       </div>
       ${pendBadge}
       <input type="text" value="${esc(it.nome)}" placeholder="Nome completo" onchange="PWA_OCR_FILA[${i}].nome=this.value.toUpperCase();salvarFilaOcrLocalPwa_();renderCardsOcrPwa_()" style="margin-bottom:6px;">
@@ -1869,22 +1944,22 @@ async function salvarLoteOcrGuiasPwa() {
 
   const btn = document.getElementById('btnPwaOcrSalvar');
   btn.disabled = true;
-  btn.textContent = '⏳ Salvando no 03 DFA GUIAS...';
+  btn.innerHTML = window.semmaIcon('loader', 'Salvando') + 'Salvando no 03 DFA GUIAS...';
   try {
     const res = await rpcGuias('salvarLoteCadastrosGuias', [payload]);
     if (!res || !res.ok) throw new Error((res && res.erro) || 'Falha ao salvar');
     const r = res.resumo || {};
-    const msg = '✅ Salvo! Motoristas: +' + (r.motoristasNovos || 0) + ' novo(s), ' + (r.motoristasAtualizados || 0) + ' atual. | Emissores: +' + (r.emissoresNovos || 0) + ' | Destin.: +' + (r.destinatariosNovos || 0);
+    const msg = 'Salvo! Motoristas: +' + (r.motoristasNovos || 0) + ' novo(s), ' + (r.motoristasAtualizados || 0) + ' atual. | Emissores: +' + (r.emissoresNovos || 0) + ' | Destin.: +' + (r.destinatariosNovos || 0);
     toast(msg);
-    document.getElementById('pwaOcrStatus').textContent = msg;
+    document.getElementById('pwaOcrStatus').innerHTML = window.semmaIcon('check-circle', 'Salvo') + esc(msg);
     PWA_OCR_FILA = [];
     removerCacheIdb_(LS_PWA_OCR_FILA, LS_PWA_OCR_FILA);
     renderCardsOcrPwa_();
   } catch (err) {
-    toast('❌ Erro ao salvar: ' + (err.message || err));
+    toast('Erro ao salvar: ' + (err.message || err));
   } finally {
     btn.disabled = false;
-    btn.textContent = '💾 Salvar Todos no 03 DFA GUIAS';
+    btn.innerHTML = window.semmaIcon('save', 'Salvar Todos') + 'Salvar Todos no 03 DFA GUIAS';
   }
 }
 
