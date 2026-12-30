@@ -1405,30 +1405,31 @@ function normalizarComparacaoMaps_(s) {
 function limparEnderecoMaps_(endereco, bairro) {
   const gps = extrairCoordenadaMaps_((endereco || '') + ' ' + (bairro || ''));
   if (gps) return gps;
-  let end = String(endereco || '').trim();
-  if (end) {
-    end = end.replace(/\([^)]*\)/g, ' ');
-    end = end.replace(/\b(pr[oó]xim[oa]|prox\.?|em\s+frente|ao\s+lado|atr[aá]s\s+d[eao]|ponto\s+de\s+refer[eê]ncia|refer[eê]ncia|ref\.?\s*:?).*$/i, '');
-    end = end.replace(/\b(s\s*\/\s*n|s\.n\.?|sem\s+n[uú]mero)\b/gi, '');
-    end = end.replace(/\b(quadra|qd\.?|lote|lt\.?)\s*[0-9a-zA-Z\/-]+/gi, '');
-    end = end.replace(/\b(n[º°o]\.?|num\.?)\s*/gi, '');
-    end = end.replace(/\s*[,;-]\s*[,;-]+/g, ', ').replace(/\s{2,}/g, ' ').replace(/^[\s,;-]+|[\s,;-]+$/g, '');
+  let rua = String(endereco || '').trim();
+  if (rua) {
+    // Remove prefixos e parênteses
+    rua = rua.replace(/^(end(ere[çc]o)?\.?|local(iza[çc][ãa]o)?\.?|logradouro)\s*:?\s*/i, '');
+    rua = rua.replace(/\([^)]*\)/g, ' ');
+    // Corta tudo após vírgula, ponto-e-vírgula, barra vertical ou travessão com espaços
+    rua = rua.split(/[,;|]|\s+-\s+/)[0];
+    // Corta a partir de número, casa, quadra, lote, bairro, referência, esquina, fundos, etc.
+    rua = rua.replace(/(?:^|\s)(n[º°]\.?|n\.|num\.?|n[uú]mero|casa|cs\.?|bloco|apto?\.?|fundos|esquina|esq\.?|pr[oó]xim[oa]|prox\.?|em\s+frente|ao\s+lado|atr[aá]s|ref\.?|refer[eê]ncia|bairro|setor|quadra|qd\.?|lote|lt\.?|cep|s\s*\/\s*n|s\.n\.?|sem\s+n[uú]mero)(?=\s|$|\d|:).*$/i, '');
+    // Remove número de casa no final (preservando ruas com data como "Rua 7 de Setembro")
+    rua = rua.replace(/\s+\d+[a-zA-Z0-9\/-]*\s*$/, '');
+    // Expande abreviações comuns de logradouro
+    rua = rua.replace(/^r\.\s*/i, 'Rua ')
+             .replace(/^av\.\s*/i, 'Avenida ')
+             .replace(/^(tv|trav)\.\s*/i, 'Travessa ')
+             .replace(/^al\.\s*/i, 'Alameda ')
+             .replace(/^rod\.\s*/i, 'Rodovia ')
+             .replace(/^estr\.\s*/i, 'Estrada ');
+    rua = rua.replace(/\s{2,}/g, ' ').replace(/^[\s,.;:-]+|[\s,.;:-]+$/g, '');
   }
   const b = String(bairro || '').trim();
-  const partes = [];
-  if (end) partes.push(end);
-  if (b && !normalizarComparacaoMaps_(end).includes(normalizarComparacaoMaps_(b))) {
-    partes.push(b);
-  }
-  const combinado = partes.join(', ');
-  if (!combinado) return '';
-  if (!normalizarComparacaoMaps_(combinado).includes('tucurui')) {
-    partes.push('Tucuruí - PA');
-  }
-  if (!normalizarComparacaoMaps_(partes.join(', ')).includes('brasil')) {
-    partes.push('Brasil');
-  }
-  return partes.join(', ');
+  const alvo = rua || b;
+  if (!alvo) return 'Tucuruí - PA';
+  if (normalizarComparacaoMaps_(alvo).includes('tucurui')) return alvo;
+  return alvo + ', Tucuruí - PA';
 }
 function abrirMaps(destinoTexto) {
   if (!destinoTexto) { toast('Sem endereço ou GPS informado.'); return; }
